@@ -1729,7 +1729,7 @@ function waText(){
 const waLink=()=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(waText())}`;
 function updateWaLinks(){}
 /* Bouton vert + carte WhatsApp : ouvrent d'abord le formulaire, la réservation part ensuite sur WhatsApp et s'enregistre dans le tableau */
-document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('#wafloat,#wa-hero'); if(!a) return; e.preventDefault(); if(typeof track==='function') withGeo(g=>track('wa',Object.assign({btn:(a.id==='wafloat'?'Bouton vert':'Carte WhatsApp')+' → formulaire'},g))); openBooking(1); },true);
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('#wafloat,#wa-hero'); if(!a) return; e.preventDefault(); const btn=(a.id==='wafloat'?'Bouton vert':'Carte WhatsApp')+' → formulaire'; markWa(btn); withGeo(g=>track('wa',Object.assign({btn,id:JR.id},g))); openBooking(1); },true);
 function renderWaCard(){
   $('#wacard').innerHTML=`<p class="wa-title">${ic('chat')}<span>${esc(t('wa.title'))}</span></p><p class="wa-sub">${esc(t('wa.sub'))}</p>`
     +`<div class="crow">${ic('chat')}<div><span class="lab">${esc(t('contact.wa'))}</span><span class="val">${esc(CONFIG.phoneDisplay)}</span></div><button type="button" class="copy" data-copy="${esc(CONFIG.phoneDisplay)}">${esc(t('copy'))}</button></div>`
@@ -1887,7 +1887,8 @@ function track(type,data){
 }
 /* Parcours : à la sortie, durée de la visite, sections vues et étape atteinte dans le formulaire
    (jamais ce qui est écrit dedans). Une ligne par visite dans la page « Parcours » du tableau. */
-const JR={id:Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4), vis:0, since:document.visibilityState==='visible'?Date.now():0, seen:[], maxStep:0, sent:'', wa:false};
+const JR={id:Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4), vis:0, since:document.visibilityState==='visible'?Date.now():0, seen:[], maxStep:0, sent:'', wa:false, waBtns:[]};
+function markWa(btn){ JR.wa=true; if(btn&&!JR.waBtns.includes(btn)) JR.waBtns.push(btn); }
 const SEC_NAMES={hero:'Accueil',maroc:'Maroc',flotte:'Voitures',services:'Services',comment:'Comment ça marche',carte:'Aéroports',excursions:'Excursions',tarifs:'Tarifs',avis:'Avis',faq:'FAQ',recherches:'Recherches',contact:'Contact'};
 if(TRK.on&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const n=SEC_NAMES[e.target.id]; if(n&&!JR.seen.includes(n)) JR.seen.push(n); io.unobserve(e.target); }),{rootMargin:'-40% 0px -40% 0px'});
@@ -1898,7 +1899,7 @@ function sendJourney(){
   if(JR.since){ JR.vis+=Date.now()-JR.since; JR.since=document.visibilityState==='visible'?Date.now():0; }
   const STEPS=['','1. Trajet','2. Voiture','3. Vos infos','4. Résumé'];
   const form=JR.sent?'Envoyée ('+JR.sent+')':JR.maxStep?'Ouvert, arrêté à '+STEPS[JR.maxStep]:'Pas ouvert';
-  track('journey',{id:JR.id, dur:Math.round(JR.vis/1000), seen:JR.seen.join(' → '), form, wa:JR.wa?'Oui':'Non'});
+  track('journey',{id:JR.id, dur:Math.round(JR.vis/1000), seen:JR.seen.join(' → '), form, wa:JR.wa?'Oui'+(JR.waBtns.length?' · '+JR.waBtns.join(', '):''):'Non'});
 }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') sendJourney(); else JR.since=Date.now(); });
 window.addEventListener('pagehide',sendJourney);
@@ -1927,9 +1928,9 @@ function trackBooking(via){ try{
 const WA_BTN={'wafloat':'Bouton vert (en bas de l’écran)','wa-hero':'Carte WhatsApp (haut de page)','b-wa':'Réservation envoyée par WhatsApp'};
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href*="wa.me/"]');
-  if(a){ JR.wa=true; const box=a.id&&WA_BTN[a.id]?a:a.closest('[id]'), btn=(box&&WA_BTN[box.id])||('Lien WhatsApp'+(box?' · '+box.id:'')); withGeo(g=>track('wa',Object.assign({btn},g))); return; }
+  if(a){ const box=a.id&&WA_BTN[a.id]?a:a.closest('[id]'), btn=(box&&WA_BTN[box.id])||('Lien WhatsApp'+(box?' · '+box.id:'')); markWa(btn); withGeo(g=>track('wa',Object.assign({btn,id:JR.id},g))); return; }
   const cp=e.target.closest('[data-copy]');
-  if(cp&&cp.dataset.copy===CONFIG.phoneDisplay){ JR.wa=true; } if(cp&&cp.dataset.copy===CONFIG.phoneDisplay) withGeo(g=>track('wa',Object.assign({btn:'Numéro copié'},g)));
+  if(cp&&cp.dataset.copy===CONFIG.phoneDisplay){ markWa('Numéro copié'); withGeo(g=>track('wa',Object.assign({btn:'Numéro copié',id:JR.id},g))); }
 },true);
 // commence à chercher la ville dès qu'on appuie sur un bouton WhatsApp (le clic arrive juste après)
 document.addEventListener('pointerdown',e=>{ if(e.target.closest&&e.target.closest('a[href*="wa.me/"],[data-copy]')) geo(); },true);
