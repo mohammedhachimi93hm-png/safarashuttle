@@ -66,6 +66,7 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
   h2{font-size:20px}
 }
 </style>
+<script src="/analytics.js?v=1" defer></script>
 </head>
 <body>
 <header class="hdr">
@@ -83,7 +84,7 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
 <div data-l="fr">
   <h1>Confidentialité</h1>
   <p class="lead">Vos informations servent seulement à organiser votre trajet. Nous ne les vendons jamais.</p>
-  <p class="date">Mise à jour : 1er novembre 2026</p>
+  <p class="date">Mise à jour : 23 décembre 2026</p>
 
   <section>
     <h2><span>1</span>Qui sommes-nous</h2>
@@ -96,7 +97,7 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
     <ul>
       <li><b>Réservation :</b> nom, numéro WhatsApp, e-mail (facultatif), trajet, date, adresses, numéro de vol, passagers, bagages, besoins (siège enfant, fauteuil roulant) et votre message.</li>
       <li><b>Avis :</b> nom, ville, texte, et photo si vous en ajoutez une.</li>
-      <li><b>Visite du site :</b> d’où vous venez (Google, Instagram…), pays approximatif, type d’appareil, langue, durée de la visite, parties du site vues, étape atteinte dans le formulaire (sans ce que vous y écrivez) et clics sur WhatsApp. <b>Sans cookie et sans adresse IP.</b></li>
+      <li><b>Statistiques internes de visite :</b> d’où vous venez (Google, Instagram…), pays approximatif, type d’appareil, langue, durée de la visite, parties du site vues, étape atteinte dans le formulaire (sans ce que vous y écrivez) et clics sur WhatsApp. <b>Sans cookie et sans adresse IP.</b></li>
       <li><b>Réservation ou clic sur WhatsApp :</b> votre ville et votre pays approximatifs, calculés à partir de votre adresse IP. <b>Nous ne gardons pas votre adresse IP.</b></li>
     </ul>
   </section>
@@ -116,7 +117,7 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
     <ul>
       <li><b>WhatsApp (Meta)</b>, si vous nous écrivez sur WhatsApp.</li>
       <li><b>FormSubmit</b>, qui envoie le formulaire à notre e-mail.</li>
-      <li><b>Google</b> : notre tableau Google Sheets (réservations et statistiques), la carte Google Maps et les polices du site.</li>
+      <li><b>Google</b> : notre tableau Google Sheets (réservations et statistiques), la carte Google Maps, les polices du site et, avec votre accord, Google Analytics.</li>
       <li><b>GeoJS</b>, qui donne la ville approximative à partir de l’adresse IP, seulement pour une réservation ou un clic sur WhatsApp.</li>
     </ul>
     <p>Personne d’autre.</p>
@@ -132,7 +133,9 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
 
   <section>
     <h2><span>6</span>Cookies</h2>
-    <p>Le site ne pose <b>aucun cookie de suivi</b>. Votre navigateur garde seulement la langue choisie et une copie du site pour l’ouvrir hors ligne. La carte Google Maps peut poser ses propres cookies.</p>
+    <p id="analytics-fr">Si vous acceptez, Google Analytics utilise des cookies pour mesurer les pages vues et les clics sur WhatsApp. Vous pouvez refuser ou retirer votre accord ici sans modifier votre réservation. Votre choix est conservé 180 jours dans ce navigateur. Les statistiques internes décrites plus haut restent indépendantes de ce choix.</p>
+    <div class="ss-ga-options" lang="fr"></div>
+    <p>Le navigateur conserve aussi la langue choisie et une copie du site pour la consultation hors ligne. Google Maps peut utiliser ses propres cookies.</p>
   </section>
 
   <section>
@@ -147,7 +150,7 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
 <div data-l="en">
   <h1>Privacy</h1>
   <p class="lead">Your details are only used to organise your trip. We never sell them.</p>
-  <p class="date">Updated: 1 November 2026</p>
+  <p class="date">Updated: 23 December 2026</p>
 
   <section>
     <h2><span>1</span>Who we are</h2>
@@ -160,7 +163,7 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
     <ul>
       <li><b>Booking:</b> name, WhatsApp number, e-mail (optional), route, date, addresses, flight number, passengers, luggage, needs (child seat, wheelchair) and your message.</li>
       <li><b>Review:</b> name, city, text, and a photo if you add one.</li>
-      <li><b>Site visit:</b> where you came from (Google, Instagram…), approximate country, device type, language, visit length, parts of the site viewed, how far you got in the booking form (not what you type) and WhatsApp clicks. <b>No cookies and no IP address.</b></li>
+      <li><b>Internal visit statistics:</b> where you came from (Google, Instagram…), approximate country, device type, language, visit length, parts of the site viewed, how far you got in the booking form (not what you type) and WhatsApp clicks. <b>No cookies and no IP address.</b></li>
       <li><b>Booking or WhatsApp click:</b> your approximate city and country, worked out from your IP address. <b>We do not keep your IP address.</b></li>
     </ul>
   </section>
@@ -180,7 +183,7 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
     <ul>
       <li><b>WhatsApp (Meta)</b>, if you message us on WhatsApp.</li>
       <li><b>FormSubmit</b>, which sends the form to our e-mail.</li>
-      <li><b>Google</b>: our Google Sheets table (bookings and statistics), the Google Maps map and the site fonts.</li>
+      <li><b>Google</b>: our Google Sheets table (bookings and statistics), Google Maps, site fonts and, with your permission, Google Analytics.</li>
       <li><b>GeoJS</b>, which gives the approximate city from the IP address, only for a booking or a WhatsApp click.</li>
     </ul>
     <p>No one else.</p>
@@ -196,7 +199,9 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
 
   <section>
     <h2><span>6</span>Cookies</h2>
-    <p>The site sets <b>no tracking cookies</b>. Your browser only keeps your chosen language and a copy of the site to open it offline. The Google Maps map may set its own cookies.</p>
+    <p id="analytics-en">If you accept, Google Analytics uses cookies to measure page views and WhatsApp clicks. You can decline or withdraw permission here without affecting your booking. We remember your choice for 180 days in this browser. Our separate internal visit statistics described above continue regardless of this choice.</p>
+    <div class="ss-ga-options" lang="en"></div>
+    <p>Your browser also stores your language preference and an offline copy of the site. Google Maps may use its own cookies.</p>
   </section>
 
   <section>
@@ -214,6 +219,7 @@ html[lang="fr"] [data-l="fr"], html[lang="en"] [data-l="en"]{display:block}
   var lang = 'fr';
   try { var s = localStorage.getItem('siyaha-lang'); if (s === 'fr' || s === 'en') lang = s; else if (!/^fr\b/i.test(navigator.language || 'fr')) lang = 'en'; } catch (e) {}
   if (/[?&]lang=en\b/.test(location.search)) lang = 'en';
+  if (/[?&]lang=fr\b/.test(location.search)) lang = 'fr';
   function set(l){
     document.documentElement.lang = l;
     document.title = l === 'fr' ? 'Confidentialité | Safara Shuttle' : 'Privacy | Safara Shuttle';
