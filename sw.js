@@ -1,7 +1,7 @@
 /* Safara Shuttle app: keeps the site working offline.
    Pages: network first (always the newest version when online).
    Images and icons: shown from cache at once, then refreshed in the background. */
-const CACHE = 'safara-v9';
+const CACHE = 'safara-v10';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -21,6 +21,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname === '/google-reviews.json') return; // Always revalidate public reviews.
 
   if (req.mode === 'navigate') {
     // the home page is kept as index.html, other pages (privacy, 3D) under their own path

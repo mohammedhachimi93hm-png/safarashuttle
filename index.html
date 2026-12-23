@@ -450,9 +450,6 @@ td.rt{white-space:normal;min-width:210px}
 /* reviews */
 .revgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 @media (max-width:900px){.revgrid{grid-template-columns:minmax(0,1fr)}}
-.rev-empty{border:1px dashed var(--line);border-radius:18px;padding:32px 24px;text-align:center;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:10px}
-.rev-empty h3{font:700 1.4rem var(--f-body)}
-.rev-empty p{color:var(--muted);max-width:46ch}
 .stars{color:var(--brass-hi);letter-spacing:2px}
 .stars.big{font-size:30px}
 /* note Google : badge du haut, bloc Avis, étape 3 de la réservation */
@@ -460,10 +457,32 @@ td.rt{white-space:normal;min-width:210px}
 .g-rate b{font-weight:800}
 .g-rate .stars{letter-spacing:1px}
 .g-rate:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
-.rev-empty.g-box{border-style:solid}
-.g-score{display:flex;align-items:center;gap:12px}
-.g-score b{font:800 2.6rem/1 var(--f-body);color:var(--ink)}
-.g-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.g-head,.g-person,.g-foot,.g-score,.g-btns{display:flex;align-items:center;gap:14px}
+.g-head{justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.g-score{font-size:16px;color:var(--muted)}
+.g-score b{font:800 3.15rem/1 var(--f-body);color:var(--ink)}
+.g-score .stars{font-size:22px;display:block;line-height:1.25}
+.g-btns{gap:10px;flex-wrap:wrap}
+.g-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g-review{background:var(--surface);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:22px;overflow-wrap:anywhere;box-shadow:0 3px 0 rgba(60,38,10,.04)}
+.g-person{gap:12px;max-width:100%}
+.g-person h3{font:700 1.05rem/1.3 var(--f-body);margin-bottom:3px}
+.g-initials{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#0e5a4a;color:#fffaf0;font:700 16px var(--f-body)}
+.g-review:nth-child(3n+2) .g-initials{background:#86472c}
+.g-review:nth-child(3n) .g-initials{background:#324c79}
+.g-review blockquote{margin:0;white-space:pre-line;font-size:16.5px;line-height:1.55}
+.g-no-text{color:var(--muted);font-style:italic}
+.g-origin{margin-top:auto;font:600 14px var(--f-body);text-decoration:none;color:var(--teal)}
+.g-origin:hover{text-decoration:underline}
+.g-foot{margin-top:24px;justify-content:center;flex-wrap:wrap;color:var(--muted)}
+#g-position{font:600 14px var(--f-mono)}
+#avis .shead{margin-bottom:22px}
+#avis .revgrid{margin-top:36px}
+#avis .cphotos{margin-top:0;order:1}
+#revform{order:2}
+#revlist:not([hidden]){margin-top:24px}
+@media(max-width:940px){.g-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g-cards{grid-template-columns:minmax(0,1fr);gap:14px}.g-review{padding:18px}.g-btns,.g-btns .btn{width:100%}#avis .cphotos{order:3}}
 .bk-trust{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 4px;font-size:15.5px;color:var(--ink)}
 .bk-trust b{font-weight:800}
 .bk-need{margin:0 0 14px;font-size:15.5px;color:var(--muted)}
@@ -679,7 +698,7 @@ a.copy{text-decoration:none;display:inline-block}
         <p class="eyebrow"><span class="ar" lang="ar" dir="rtl">مرحبا</span><span data-i18n="hero.eyebrow">Chauffeur privé · Prix fixe · 24h/24</span></p>
         <h1 data-i18n="hero.title">Transfert aéroport Casablanca, partout au Maroc</h1>
         <p class="lede" data-i18n="hero.lede"><!--pr-->Votre transfert en toute sérénité. Prix fixe, suivi du vol, accueil avec un panneau à votre nom.<!--/pr--></p>
-        <a class="g-rate" id="grate" href="https://www.google.com/maps?cid=6594830863827031958" target="_blank" rel="noopener"><!--pr--><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>· 25 avis Google</span><!--/pr--></a>
+        <a class="g-rate" id="grate" href="#avis"><!--pr--><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>· 30 avis Google</span><!--/pr--></a>
         <form class="qb" id="quick" novalidate>
           <div class="tabs" role="tablist" id="qtabs"><!--pr--><button type="button" class="tab" role="tab" data-type="transfer" aria-selected="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.6 12 3l1.5.6v6l7.5 4.3v2l-7.5-2.1v4l2 1.6V21L12 20.2 8.5 21v-1.6l2-1.6v-4L3 15.9v-2l7.5-4.3z"></path></svg>Transfert</button><button type="button" class="tab" role="tab" data-type="hourly" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.2"></circle><path d="M12 14.2V21M9.8 12H3.2M14.2 12h6.6"></path></svg>À l’heure</button><button type="button" class="tab" role="tab" data-type="trip" aria-selected="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20l7-12 4 6.5 2.5-4 5.5 9.5z"></path><path d="M8 10.5l1.5 1.5 1.5-1.5"></path></svg>Excursion</button><!--/pr--></div>
           <div class="fgrid" id="qfields"><!--pr--><div class="field c3"><div class="fhead"><label for="q-from">Départ</label></div><select id="q-from" data-k="from"><optgroup label="Casablanca : aéroport, hôtels, gares"><option value="CMN" selected="">CMN · Aéroport Casablanca Mohammed V</option><option value="casa-centre">Casablanca · Centre-ville, Casa-Port</option><option value="casa-autre">Casablanca · Autre hôtel ou adresse</option><option value="casa-anfa">Casablanca · Anfa, Corniche Aïn Diab</option><option value="casa-maarif">Casablanca · Maârif, Twin Center</option><option value="casa-voyageurs">Casablanca · Gare Casa-Voyageurs</option><option value="casa-sidimaarouf">Casablanca · Sidi Maârouf, Casanearshore</option><option value="casa-mohammedia">Mohammedia</option></optgroup><optgroup label="Aéroports"><option value="RAK">RAK · Aéroport Marrakech Ménara</option><option value="AGA">AGA · Aéroport Agadir Al Massira</option><option value="FEZ">FEZ · Aéroport Fès Saïss</option><option value="TNG">TNG · Aéroport Tanger Ibn Battouta</option><option value="RBA">RBA · Aéroport Rabat Salé</option><option value="ESU">ESU · Aéroport Essaouira Mogador</option><option value="OZZ">OZZ · Aéroport Ouarzazate</option><option value="EUN">EUN · Aéroport Laâyoune Hassan Ier</option><option value="VIL">VIL · Aéroport Dakhla</option></optgroup><optgroup label="Rabat, El Jadida et environs"><option value="rabat-agdal">Rabat · Agdal, Hassan</option><option value="eljadida">El Jadida</option><option value="bouznika">Bouznika</option><option value="benslimane">Benslimane</option><option value="berrechid">Berrechid</option><option value="settat">Settat</option><option value="temara">Témara</option><option value="kenitra">Kénitra</option><option value="khouribga">Khouribga</option><option value="oualidia">Oualidia</option><option value="safi">Safi</option></optgroup><optgroup label="Marrakech et l’Atlas"><option value="marrakech-medina">Marrakech · Médina, Jemaa el-Fna</option><option value="marrakech-hivernage">Marrakech · Hivernage, Guéliz</option><option value="marrakech-palmeraie">Marrakech · Palmeraie</option><option value="agafay">Désert d’Agafay · camps</option><option value="ourika">Vallée de l’Ourika</option><option value="imlil">Imlil · Toubkal</option></optgroup><optgroup label="Agadir, Essaouira et le Souss"><option value="agadir-baie">Agadir · Baie et Marina</option><option value="taghazout">Taghazout Bay</option><option value="essaouira">Essaouira · Médina</option><option value="tiznit">Tiznit</option><option value="guelmim">Guelmim</option></optgroup><optgroup label="Fès, Meknès et Moyen Atlas"><option value="fes-medina">Fès el-Bali · Médina</option><option value="fes-ville">Fès · Ville nouvelle</option><option value="meknes">Meknès</option><option value="benimellal">Béni Mellal</option><option value="khenifra">Khénifra</option><option value="ifrane">Ifrane</option><option value="azrou">Azrou</option></optgroup><optgroup label="Tanger et le Nord"><option value="chefchaouen">Chefchaouen</option><option value="tanger-centre">Tanger · Centre, Malabata</option><option value="asilah">Asilah</option><option value="tetouan">Tétouan · Tamuda Bay</option><option value="larache">Larache</option><option value="alhoceima">Al Hoceima</option></optgroup><optgroup label="L’Oriental"><option value="nador">Nador</option><option value="oujda">Oujda</option><option value="saidia">Saïdia</option></optgroup><optgroup label="Ouarzazate et le désert"><option value="ouarzazate">Ouarzazate</option><option value="ait-benhaddou">Aït Benhaddou</option><option value="merzouga">Merzouga · Erg Chebbi</option><option value="zagora">Zagora</option><option value="errachidia">Errachidia</option><option value="tinghir">Tinghir · Gorges du Todra</option></optgroup><optgroup label="Laâyoune et Dakhla"><option value="laayoune-centre">Laâyoune · Centre-ville</option><option value="laayoune-plage">Laâyoune Plage · Foum El Oued</option><option value="dakhla-centre">Dakhla · Centre-ville</option><option value="dakhla-lagune">Dakhla · Lagune, spots de kitesurf</option></optgroup></select></div><div class="field c3"><div class="fhead"><label for="q-to">Arrivée</label><button type="button" class="swap" data-swap="" aria-label="Inverser départ et arrivée" title="Inverser départ et arrivée"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"></path></svg></button></div><select id="q-to" data-k="to"><optgroup label="Casablanca : aéroport, hôtels, gares"><option value="CMN">CMN · Aéroport Casablanca Mohammed V</option><option value="casa-centre" selected="">Casablanca · Centre-ville, Casa-Port</option><option value="casa-autre">Casablanca · Autre hôtel ou adresse</option><option value="casa-anfa">Casablanca · Anfa, Corniche Aïn Diab</option><option value="casa-maarif">Casablanca · Maârif, Twin Center</option><option value="casa-voyageurs">Casablanca · Gare Casa-Voyageurs</option><option value="casa-sidimaarouf">Casablanca · Sidi Maârouf, Casanearshore</option><option value="casa-mohammedia">Mohammedia</option></optgroup><optgroup label="Aéroports"><option value="RAK">RAK · Aéroport Marrakech Ménara</option><option value="AGA">AGA · Aéroport Agadir Al Massira</option><option value="FEZ">FEZ · Aéroport Fès Saïss</option><option value="TNG">TNG · Aéroport Tanger Ibn Battouta</option><option value="RBA">RBA · Aéroport Rabat Salé</option><option value="ESU">ESU · Aéroport Essaouira Mogador</option><option value="OZZ">OZZ · Aéroport Ouarzazate</option><option value="EUN">EUN · Aéroport Laâyoune Hassan Ier</option><option value="VIL">VIL · Aéroport Dakhla</option></optgroup><optgroup label="Rabat, El Jadida et environs"><option value="rabat-agdal">Rabat · Agdal, Hassan</option><option value="eljadida">El Jadida</option><option value="bouznika">Bouznika</option><option value="benslimane">Benslimane</option><option value="berrechid">Berrechid</option><option value="settat">Settat</option><option value="temara">Témara</option><option value="kenitra">Kénitra</option><option value="khouribga">Khouribga</option><option value="oualidia">Oualidia</option><option value="safi">Safi</option></optgroup><optgroup label="Marrakech et l’Atlas"><option value="marrakech-medina">Marrakech · Médina, Jemaa el-Fna</option><option value="marrakech-hivernage">Marrakech · Hivernage, Guéliz</option><option value="marrakech-palmeraie">Marrakech · Palmeraie</option><option value="agafay">Désert d’Agafay · camps</option><option value="ourika">Vallée de l’Ourika</option><option value="imlil">Imlil · Toubkal</option></optgroup><optgroup label="Agadir, Essaouira et le Souss"><option value="agadir-baie">Agadir · Baie et Marina</option><option value="taghazout">Taghazout Bay</option><option value="essaouira">Essaouira · Médina</option><option value="tiznit">Tiznit</option><option value="guelmim">Guelmim</option></optgroup><optgroup label="Fès, Meknès et Moyen Atlas"><option value="fes-medina">Fès el-Bali · Médina</option><option value="fes-ville">Fès · Ville nouvelle</option><option value="meknes">Meknès</option><option value="benimellal">Béni Mellal</option><option value="khenifra">Khénifra</option><option value="ifrane">Ifrane</option><option value="azrou">Azrou</option></optgroup><optgroup label="Tanger et le Nord"><option value="chefchaouen">Chefchaouen</option><option value="tanger-centre">Tanger · Centre, Malabata</option><option value="asilah">Asilah</option><option value="tetouan">Tétouan · Tamuda Bay</option><option value="larache">Larache</option><option value="alhoceima">Al Hoceima</option></optgroup><optgroup label="L’Oriental"><option value="nador">Nador</option><option value="oujda">Oujda</option><option value="saidia">Saïdia</option></optgroup><optgroup label="Ouarzazate et le désert"><option value="ouarzazate">Ouarzazate</option><option value="ait-benhaddou">Aït Benhaddou</option><option value="merzouga">Merzouga · Erg Chebbi</option><option value="zagora">Zagora</option><option value="errachidia">Errachidia</option><option value="tinghir">Tinghir · Gorges du Todra</option></optgroup><optgroup label="Laâyoune et Dakhla"><option value="laayoune-centre">Laâyoune · Centre-ville</option><option value="laayoune-plage">Laâyoune Plage · Foum El Oued</option><option value="dakhla-centre">Dakhla · Centre-ville</option><option value="dakhla-lagune">Dakhla · Lagune, spots de kitesurf</option></optgroup></select></div><div class="field c2"><div class="fhead"><label for="q-date">Date</label></div><input id="q-date" data-k="date" type="date" value="2026-11-17" min="2026-11-16"></div><div class="field c2"><div class="fhead"><label for="q-time">Heure</label></div><input id="q-time" data-k="time" type="time" value="14:30" step="300"></div><div class="field c2"><div class="fhead"><label for="q-pax">Passagers</label></div><select id="q-pax" data-k="pax"><option value="1">1</option><option value="2" selected="">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option></select></div><!--/pr--></div>
@@ -785,15 +804,26 @@ a.copy{text-decoration:none;display:inline-block}
 
   <section class="band" id="avis">
     <div class="wrap">
-      <div class="shead"><p class="eyebrow" data-i18n="rev.eyebrow">Avis clients</p><h2 data-i18n="rev.title"><!--pr-->Ce que disent nos clients<!--/pr--></h2><p data-i18n="rev.lede"><!--pr-->Votre avis est publié après vérification.<!--/pr--></p></div>
-      <div class="revgrid"><div id="revlist"><!--pr--><div class="rev-empty g-box"><div class="g-score"><b>5,0</b><span class="stars big" aria-hidden="true">★★★★★</span></div><h3>25 avis sur Google</h3><p>Nos clients notent leur trajet sur notre fiche Google Maps.</p><div class="g-btns"><a class="btn btn-primary" href="https://www.google.com/maps?cid=6594830863827031958" target="_blank" rel="noopener">Lire les avis</a><a class="btn btn-ghost" href="https://search.google.com/local/writereview?placeid=ChIJryN0Y5U3pg0Rllcx0LqLhVs" target="_blank" rel="noopener">Donner votre avis sur Google</a></div></div><!--/pr--></div><form class="revform" id="revform" novalidate><!--pr--><h3>Laisser un avis</h3><div class="fgrid">
+      <div class="shead"><p class="eyebrow" data-i18n="rev.eyebrow">Avis clients</p><h2 data-i18n="rev.title"><!--pr-->Ce que disent nos clients<!--/pr--></h2><p data-i18n="rev.lede"><!--pr-->Les avis Google les plus récents, dans la langue de chaque voyageur.<!--/pr--></p></div>
+      <div class="g-head">
+        <div class="g-score" id="g-total"><b>5,0</b><div><span class="stars" aria-label="5/5">★★★★★</span><div>30 avis sur Google</div></div></div>
+        <div class="g-btns">
+          <a id="g-open" class="btn btn-ghost btn-sm" href="https://www.google.com/maps?cid=6594830863827031958" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a>
+          <a id="g-write" class="btn btn-primary btn-sm" href="https://search.google.com/local/writereview?placeid=ChIJryN0Y5U3pg0Rllcx0LqLhVs" target="_blank" rel="noopener noreferrer">Donner votre avis sur Google</a>
+        </div>
+      </div>
+      <div class="g-cards" id="g-cards"></div>
+      <div class="g-foot" id="g-foot" hidden><button id="g-expand" type="button" class="btn btn-ghost btn-sm" aria-controls="g-cards" hidden>Voir plus d’avis</button><span id="g-position" role="status"></span></div>
+      <div class="revs" id="revlist" hidden></div>
+      <div class="revgrid"><form class="revform" id="revform" novalidate><!--pr--><h3>Laisser un avis</h3><div class="fgrid">
     <div class="field c3"><div class="fhead"><label for="r-name">Nom complet</label></div><input id="r-name" type="text" autocomplete="name"></div>
     <div class="field c3"><div class="fhead"><label for="r-from">Ville ou pays</label></div><input id="r-from" type="text" placeholder="ex. Lyon, France"></div>
     <div class="field c6"><span class="flabel">Votre note</span><div class="rate" role="radiogroup" aria-label="Votre note"><input type="radio" name="r-stars" id="r-s5" value="5" checked=""><label for="r-s5" title="5/5">★</label><input type="radio" name="r-stars" id="r-s4" value="4"><label for="r-s4" title="4/5">★</label><input type="radio" name="r-stars" id="r-s3" value="3"><label for="r-s3" title="3/5">★</label><input type="radio" name="r-stars" id="r-s2" value="2"><label for="r-s2" title="2/5">★</label><input type="radio" name="r-stars" id="r-s1" value="1"><label for="r-s1" title="1/5">★</label></div></div>
     <div class="field c6"><div class="fhead"><label for="r-text">Votre avis</label></div><textarea id="r-text" maxlength="600"></textarea></div>
     <div class="field c6"><label for="r-photo">Votre photo (facultatif)</label><div class="photo-pick"><input id="r-photo" type="file" accept="image/*"><img class="photo-prev" id="r-prev" alt="" hidden=""></div><span class="photo-hint">Une photo de votre voyage avec nous. Elle s’affiche avec votre avis après vérification.</span></div></div>
-    <div class="rev-actions"><button type="submit" class="btn btn-primary">Envoyer mon avis</button><p class="after" id="r-status" role="status" hidden=""></p></div><!--/pr--></form></div>
+    <div class="rev-actions"><button type="submit" class="btn btn-primary">Envoyer mon avis</button><p class="after" id="r-status" role="status" hidden=""></p></div><!--/pr--></form>
       <div class="cphotos" id="cphotos"><!--pr--><h3>Nos clients en voyage</h3><div class="cp-empty"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c1-4 4-6 7-6s6 2 7 6"></path></svg><span>Les photos de nos clients apparaîtront ici. Ajoutez la vôtre avec votre avis.</span></div><!--/pr--></div>
+      </div>
     </div>
   </section>
 
@@ -919,7 +949,7 @@ const CONFIG = {
   logUrl: 'https://script.google.com/macros/s/AKfycbxuzFwxHQ-AX0AoyJDBjRI_ZrmDWsRnsY-phxdKLYuuHnbve23sYb88_1NnLqZVxf7f/exec',
   googleReviewsUrl: 'https://search.google.com/local/writereview?placeid=ChIJryN0Y5U3pg0Rllcx0LqLhVs',   // laisser un avis sur la fiche Google
   googleMapsUrl: 'https://www.google.com/maps?cid=6594830863827031958',   // fiche Google Maps : lire les avis
-  googleRating: 5.0, googleCount: 25,   // note et nombre d'avis de la fiche Google (vus le 16/11/2026) : à mettre à jour quand ils changent
+  googleRating: 5.0, googleCount: 30, // Fallback when the review feed is unavailable.
   mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=33.457348,-7.514808',   // itinéraire vers l'agence (depuis la position du client)
   mapsQuery: '33.457348,-7.514808',          // position de l'agence (Mediouna), carte Google dans le site
   address: 'Mediouna 29490, Grand Casablanca, Maroc',
@@ -1173,7 +1203,7 @@ fr:{
  'bk.mailOk':'E-mail envoyé à {mail}. Nous vous répondons sur WhatsApp et par e-mail.',
  'bk.mailFail':'L’e-mail n’est pas parti. Votre demande WhatsApp suffit, ou écrivez à',
  'mail.subject':'Nouvelle réservation {ref} · {brand}','mail.auto':'Merci ! Nous avons bien reçu votre demande {ref}. Nous vous confirmons très vite sur WhatsApp et par e-mail. {brand}',
- 'rev.eyebrow':'Avis clients','rev.title':'Ce que disent nos clients','rev.lede':'Votre avis est publié après vérification.',
+ 'rev.eyebrow':'Avis clients','rev.title':'Ce que disent nos clients','rev.lede':'Les avis Google les plus récents, dans la langue de chaque voyageur.',
  'rev.emptyT':'Les premiers avis arrivent','rev.emptyP':'Soyez parmi les premiers à donner votre avis.','rev.google':'Donner votre avis sur Google',
  'rev.formT':'Laisser un avis','rev.from':'Ville ou pays','rev.fromPh':'ex. Lyon, France','rev.rating':'Votre note','rev.text':'Votre avis','rev.send':'Envoyer mon avis',
  'rev.ok':'Merci ! Votre avis sera publié après vérification.','rev.fail':'L’envoi n’a pas marché. Envoyez votre avis sur','rev.err':'Indiquez votre nom et quelques mots sur votre trajet.',
@@ -1267,7 +1297,7 @@ en:{
  'bk.mailOk':'Email sent to {mail}. We will reply on WhatsApp and by email.',
  'bk.mailFail':'The email could not be sent. Your WhatsApp request is enough, or write to',
  'mail.subject':'New booking {ref} · {brand}','mail.auto':'Thank you! We received your request {ref}. We will confirm shortly on WhatsApp and by email. {brand}',
- 'rev.eyebrow':'Guest reviews','rev.title':'What our guests say','rev.lede':'Your review is published once checked.',
+ 'rev.eyebrow':'Guest reviews','rev.title':'What our guests say','rev.lede':'The latest Google reviews, in each traveller’s own words.',
  'rev.emptyT':'First reviews coming soon','rev.emptyP':'Be one of the first to leave a review.','rev.google':'Leave a review on Google',
  'rev.formT':'Leave a review','rev.from':'City or country','rev.fromPh':'e.g. London, UK','rev.rating':'Your rating','rev.text':'Your review','rev.send':'Send my review',
  'rev.ok':'Thank you! Your review will be published once checked.','rev.fail':'Sending failed. Send your review on','rev.err':'Enter your name and a few words about your trip.',
@@ -1730,15 +1760,64 @@ function renderCalcOut(){
 }
 
 /* ====== Avis clients (réels uniquement) ====== */
-/* Note de la fiche Google : CONFIG.googleRating et CONFIG.googleCount */
+/* Google Maps reviews, in the original language, newest first. */
+let googleReviews = [];
+let reviewLimit = 6;
 const gScore=()=>CONFIG.googleRating.toFixed(1).replace('.',LANG==='fr'?',':'.');
-const gBadge=()=>`<span class="stars" aria-hidden="true">★★★★★</span><b>${gScore()}</b><span>· ${esc(t('grev.badge',{n:CONFIG.googleCount}))}</span>`;
+function reviewStars(score){
+  const n=Math.max(0,Math.min(5,Math.round(score)));
+  return `<span class="stars" role="img" aria-label="${score}/5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
+}
+const gBadge=()=>`${reviewStars(CONFIG.googleRating)}<b>${gScore()}</b><span>· ${esc(t('grev.badge',{n:CONFIG.googleCount}))}</span>`;
+function googleCard(r) {
+  const initials=r.name.trim().split(/\s+/u).slice(0,2).map(p=>Array.from(p)[0]).join('').toUpperCase();
+  return `<article class="g-review">
+    <div class="g-person"><span class="g-initials" aria-hidden="true">${esc(initials)}</span>
+    <div><h3 dir="auto">${esc(r.name)}</h3>${reviewStars(r.stars)}</div></div>
+    ${r.text ? `<blockquote dir="auto">${esc(r.text)}</blockquote>` : `<p class="g-no-text">${LANG==='fr'?'Note sans commentaire':'Rating only'}</p>`}
+    <a class="g-origin" href="${esc(CONFIG.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+  </article>`;
+}
+function renderGoogleReviews(){
+  const french=LANG==='fr', n=CONFIG.googleCount;
+  const gr=$('#grate'); gr.hidden=!n; gr.innerHTML=n?gBadge():'';
+  const bk=$('.bk-trust'); if(bk) bk.innerHTML=gBadge();
+  $('#g-total').innerHTML=`<b>${gScore()}</b><div>${reviewStars(CONFIG.googleRating)}<div>${esc(t('grev.count',{n}))}</div></div>`;
+  $('#g-open').textContent=french?'Voir sur Google Maps':'View on Google Maps';
+  $('#g-write').textContent=t('rev.google');
+  $('#g-cards').innerHTML=googleReviews.slice(0,reviewLimit).map(googleCard).join('');
+  const btn=$('#g-expand');
+  btn.hidden=googleReviews.length<=6;
+  const remaining=googleReviews.length-reviewLimit;
+  btn.textContent=remaining>0?(french?'Voir plus d’avis':'Show more reviews')+' ('+remaining+')':(french?'Voir moins':'Show fewer');
+  $('#g-position').textContent=googleReviews.length ? Math.min(googleReviews.length,reviewLimit)+' / '+googleReviews.length : '';
+  $('#g-foot').hidden=!googleReviews.length;
+}
+$('#g-expand').addEventListener('click',()=>{
+  const fold=reviewLimit>=googleReviews.length;
+  const start=reviewLimit;
+  reviewLimit=fold?6:reviewLimit+6;
+  renderGoogleReviews();
+  const card=$('#g-cards').children[fold?0:start];
+  if(card){card.tabIndex=-1; card.focus({preventScroll:true}); card.scrollIntoView({block:'start'});}
+});
+async function loadGoogleReviews(){
+  try {
+    const response=await fetch('/google-reviews.json',{cache:'no-cache'});
+    if(!response.ok) return;
+    const list=await response.json();
+    if(!Array.isArray(list)||!list.length||!list.every(r=>r&&typeof r.name==='string'&&r.name.trim()&&typeof r.text==='string'&&Number.isInteger(r.stars)&&r.stars>=1&&r.stars<=5)) return;
+    googleReviews=list;
+    CONFIG.googleCount=list.length;
+    CONFIG.googleRating=Math.round(10*list.reduce((sum,r)=>sum+r.stars,0)/list.length)/10;
+    renderGoogleReviews();
+  } catch { /* Keep the direct Google Maps links available offline. */ }
+}
 function renderReviews(){
+  renderGoogleReviews();
   const R=CONFIG.reviews||[];
-  const gr=$('#grate'); if(gr){ gr.hidden=!CONFIG.googleCount; gr.innerHTML=CONFIG.googleCount?gBadge():''; }
-  $('#revlist').innerHTML=R.length?`<div class="revs">${R.map(r=>`<figure class="rev"><div class="stars" aria-label="${+r.stars}/5">${'★'.repeat(+r.stars)}${'☆'.repeat(5-r.stars)}</div><blockquote>${esc(r.text)}</blockquote>${r.photo?`<img class="rev-photo" src="${CONFIG.imgDir}${esc(r.photo)}" alt="" loading="lazy">`:''}<figcaption>${esc(r.name)}${r.from?' · '+esc(r.from):''}</figcaption></figure>`).join('')}</div>`
-    :CONFIG.googleCount?`<div class="rev-empty g-box"><div class="g-score"><b>${gScore()}</b><span class="stars big" aria-hidden="true">★★★★★</span></div><h3>${esc(t('grev.count',{n:CONFIG.googleCount}))}</h3><p>${esc(t('grev.p'))}</p><div class="g-btns"><a class="btn btn-primary" href="${esc(CONFIG.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t('grev.see'))}</a>${CONFIG.googleReviewsUrl?`<a class="btn btn-ghost" href="${esc(CONFIG.googleReviewsUrl)}" target="_blank" rel="noopener">${esc(t('rev.google'))}</a>`:''}</div></div>`
-    :`<div class="rev-empty"><div class="stars big" aria-hidden="true">★★★★★</div><h3>${esc(t('rev.emptyT'))}</h3><p>${esc(t('rev.emptyP'))}</p>${CONFIG.googleReviewsUrl?`<a class="btn btn-ghost" href="${esc(CONFIG.googleReviewsUrl)}" target="_blank" rel="noopener">${esc(t('rev.google'))}</a>`:''}</div>`;
+  $('#revlist').hidden=!R.length;
+  $('#revlist').innerHTML=R.map(r=>`<figure class="rev">${reviewStars(r.stars)}<blockquote>${esc(r.text)}</blockquote>${r.photo?`<img class="rev-photo" src="${CONFIG.imgDir}${esc(r.photo)}" alt="" loading="lazy">`:''}<figcaption>${esc(r.name)}${r.from?' · '+esc(r.from):''}</figcaption></figure>`).join('');
   $('#revform').innerHTML=`<h3>${esc(t('rev.formT'))}</h3><div class="fgrid">
     ${fld('c3','r-name',t('f.name'),'<input id="r-name" type="text" autocomplete="name">')}
     ${fld('c3','r-from',t('rev.from'),`<input id="r-from" type="text" placeholder="${esc(t('rev.fromPh'))}">`)}
@@ -2147,7 +2226,7 @@ function applyStatic(){
 function renderAll(){ applyStatic(); renderCities(); renderMorocco(); renderWaCard(); renderAgency(); renderPay(); renderQuick(); renderBoard(); renderTrust(); renderServices(); renderFleet(); renderSteps(); renderMap(); renderPrices(); renderCalc(); renderReviews(); renderClientPhotos(); renderFAQ(); renderContact(); if(!$('#bkov').hidden) renderStep(); }
 function setLang(l){ LANG=l; try{localStorage.setItem('siyaha-lang',l);}catch(e){} renderAll(); }
 
-renderAll(); flapIntro(); setInterval(tick,15000);
+renderAll(); loadGoogleReviews(); flapIntro(); setInterval(tick,15000);
 if(TRK.newVisit) track('visit');
 /* Bouton fixe « Réserver mon transfert » (téléphone) : visible quand le formulaire du haut est hors écran ; il y ramène */
 (function(){
