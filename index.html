@@ -659,6 +659,7 @@ a.copy{text-decoration:none;display:inline-block}
 #b-msg{width:100%;min-height:160px;font:13px/1.45 var(--f-mono);border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:200;box-shadow:var(--shadow)}
 </style>
+<script src="/booking-welcome.js" defer></script>
 <script src="/analytics.js?v=1" defer></script>
 </head>
 <body>
@@ -896,6 +897,7 @@ a.copy{text-decoration:none;display:inline-block}
       <a href="#top" data-i18n="footer.cgv">Conditions de vente</a>
       <a href="transfert/" data-href-en="en/transfers/" data-i18n="footer.routes">Trajets et prix</a>
       <a href="chauffeur-prive-casablanca.html" data-href-en="en/private-driver-casablanca.html" data-i18n="footer.driver">Chauffeur privé</a>
+      <a href="guide/arrivee-casablanca-etats-unis-canada.html" data-href-en="en/guide/casablanca-airport-transfer-usa-canada.html" data-i18n="footer.na">Vols des États-Unis et du Canada</a>
       <a href="guide/aeroport-casablanca-centre-ville.html" data-href-en="en/guide/casablanca-airport-to-city-center.html" data-i18n="footer.guide">Aéroport → centre-ville : train ou taxi ?</a>
       <a href="excursion/chefchaouen-depuis-casablanca.html" data-href-en="en/tours/chefchaouen-from-casablanca.html" data-i18n="footer.chaouen">Excursion à Chefchaouen</a>
       <a href="excursion/desert-merzouga-depuis-casablanca.html" data-href-en="en/tours/merzouga-desert-tour-from-casablanca.html" data-i18n="footer.desert">Circuit désert de Merzouga</a>
@@ -1252,7 +1254,7 @@ fr:{
  'faq.eyebrow':'FAQ','faq.title':'Questions fréquentes',
  'contact.eyebrow':'Contact','contact.title':'Une question avant de réserver ?','contact.p':'Écrivez-nous sur WhatsApp en français, anglais ou arabe. Devis sur mesure pour groupes, mariages et séminaires.',
  'contact.wa':'WhatsApp et téléphone','contact.phone':'Téléphone','contact.mail':'E-mail','contact.ig':'Instagram','contact.fb':'Facebook','contact.follow':'Suivre','contact.open':'Écrire sur WhatsApp','copy':'Copier','copied':'Copié','copyFail':'Copie impossible : sélectionnez le texte',
- 'footer.lic':'Agrément transport touristique n° {n}','footer.rights':'Tous droits réservés.','footer.legal':'Mentions légales','footer.cgv':'Conditions de vente','footer.privacy':'Confidentialité','footer.routes':'Trajets et prix','footer.driver':'Chauffeur privé','footer.guide':'Aéroport → centre-ville : train ou taxi ?','footer.chaouen':'Excursion à Chefchaouen','footer.desert':'Circuit désert de Merzouga',
+ 'footer.lic':'Agrément transport touristique n° {n}','footer.rights':'Tous droits réservés.','footer.legal':'Mentions légales','footer.cgv':'Conditions de vente','footer.privacy':'Confidentialité','footer.routes':'Trajets et prix','footer.driver':'Chauffeur privé','footer.na':'Vols des États-Unis et du Canada','footer.guide':'Aéroport → centre-ville : train ou taxi ?','footer.chaouen':'Excursion à Chefchaouen','footer.desert':'Circuit désert de Merzouga',
  'bk.title':'Réservation','bk.close':'Fermer',
  'step.1':'Trajet','step.2':'Voiture','step.3':'Vos infos','step.4':'Résumé',
  'bk.next':'Continuer','bk.back':'Retour','bk.total':'Total','bk.need':'Il nous faut seulement votre nom et votre WhatsApp.','bk.more':'Ajouter des détails (facultatif)','grev.badge':'{n} avis Google','grev.count':'{n} avis sur Google','grev.p':'Nos clients notent leur trajet sur notre fiche Google Maps.','grev.see':'Lire les avis',
@@ -1346,7 +1348,7 @@ en:{
  'faq.eyebrow':'FAQ','faq.title':'Common questions',
  'contact.eyebrow':'Contact','contact.title':'A question before you book?','contact.p':'Message us on WhatsApp in English, French or Arabic. Custom quotes for groups, weddings and seminars.',
  'contact.wa':'WhatsApp and phone','contact.phone':'Phone','contact.mail':'Email','contact.ig':'Instagram','contact.fb':'Facebook','contact.follow':'Follow','contact.open':'Message us on WhatsApp','copy':'Copy','copied':'Copied','copyFail':'Copy blocked: select the text instead',
- 'footer.lic':'Tourist transport licence no. {n}','footer.rights':'All rights reserved.','footer.legal':'Legal notice','footer.cgv':'Terms of sale','footer.privacy':'Privacy','footer.routes':'Routes and prices','footer.driver':'Private driver','footer.guide':'Airport → city: train or taxi?','footer.chaouen':'Chefchaouen tour','footer.desert':'Merzouga desert tour',
+ 'footer.lic':'Tourist transport licence no. {n}','footer.rights':'All rights reserved.','footer.legal':'Legal notice','footer.cgv':'Terms of sale','footer.privacy':'Privacy','footer.routes':'Routes and prices','footer.driver':'Private driver','footer.na':'Flying from the USA or Canada','footer.guide':'Airport → city: train or taxi?','footer.chaouen':'Chefchaouen tour','footer.desert':'Merzouga desert tour',
  'bk.title':'Booking','bk.close':'Close',
  'step.1':'Route','step.2':'Car','step.3':'Your details','step.4':'Summary',
  'bk.next':'Continue','bk.back':'Back','bk.total':'Total','bk.need':'We only need your name and WhatsApp number.','bk.more':'Add details (optional)','grev.badge':'{n} Google reviews','grev.count':'{n} reviews on Google','grev.p':'Our guests rate their ride on our Google Maps listing.','grev.see':'Read the reviews',
@@ -1384,7 +1386,8 @@ const FAQ = [
 /* ====== Outils ====== */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let LANG='fr';
+const northAmericanLocale=/^(?:en|fr)-(US|CA)$/i.test(navigator.language);
+let LANG=northAmericanLocale && /^en-/i.test(navigator.language) ? 'en' : 'fr';
 try{const s=localStorage.getItem('siyaha-lang'); if(s==='fr'||s==='en') LANG=s;}catch(e){}
 const locale=()=>LANG==='fr'?'fr-FR':'en-GB';
 function t(k,v){let s=(I18N[LANG]&&I18N[LANG][k]!=null)?I18N[LANG][k]:(I18N.fr[k]!=null?I18N.fr[k]:k); if(v) Object.keys(v).forEach(a=>{s=s.split('{'+a+'}').join(v[a]);}); return s;}
@@ -1399,11 +1402,15 @@ const FX=(()=>{
   if(!tz){ const r=((navigator.language||'').split('-')[1]||'').toUpperCase(); if(r==='MA') return 'MAD'; if(['US','CA','MX','BR','AR','CO','CL','PE'].includes(r)) return 'USD'; }
   return 'EUR';
 })();
-const fmtFX=n=>FX==='MAD'?'':'≈ '+new Intl.NumberFormat(locale(),{style:'currency',currency:FX,maximumFractionDigits:0}).format(Math.round(n*(FX==='USD'?CONFIG.usdPerMad:CONFIG.eurPerMad)));
+const fmtFX=n=>FX==='MAD'?'':'≈ '+new Intl.NumberFormat(locale(),{style:'currency',currency:FX,currencyDisplay:FX==='USD'?'code':'symbol',maximumFractionDigits:0}).format(Math.round(n*(FX==='USD'?CONFIG.usdPerMad:CONFIG.eurPerMad)));
 function fmtDur(min){const h=Math.floor(min/60),m=min%60; if(!h) return t('dur.m',{m}); return m?`${h} h ${String(m).padStart(2,'0')}`:`${h} h`;}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-const todayStr=()=>ymd(new Date());
-function addDays(n){const d=new Date(); d.setDate(d.getDate()+n); return ymd(d);}
+// All pickup dates are local to Morocco, even when the customer books from abroad.
+function todayStr(){
+  try { return new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+  catch { return ymd(new Date()); }
+}
+function addDays(n){const d=new Date(todayStr()+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10);}
 function fmtDate(s){try{return new Date(s+'T12:00:00').toLocaleDateString(locale(),{weekday:'short',day:'numeric',month:'short',year:'numeric'});}catch(e){return s;}}
 
 const ICONS={
@@ -2026,6 +2033,7 @@ function renderStep(){
   const b=$('#bkbody');
   if(STEP===1){
     b.innerHTML=`<div class="seg" role="group">${['transfer','hourly','trip'].map(ty=>`<button type="button" data-type="${ty}" aria-pressed="${S.type===ty}">${esc(t('type.long.'+ty))}</button>`).join('')}</div>
+      ${northAmericanLocale ? '<p class="bk-need">'+(LANG==='fr'?'Utilisez la date et l’heure locales au Maroc. Pour un vol de nuit, vérifiez la date d’arrivée.':'Use the local date and time in Morocco. For overnight flights, check the arrival date.')+'</p>' : ''}
       <div class="fgrid">${routeFields('b')}${whenFields('b',true)}
       ${S.type==='transfer'?`<div class="c6"><label class="check"><input type="checkbox" id="b-rt" data-k="roundtrip"${S.roundtrip?' checked':''}> ${esc(t('f.return'))}</label></div>`+(S.roundtrip?fld('c3','b-retDate',t('f.retDate'),inp('b-retDate','retDate','date',S.retDate,` min="${todayStr()}"`))+fld('c3','b-retTime',t('f.retTime'),inp('b-retTime','retTime','time',S.retTime,' step="300"')):''):''}
       <p class="routeinfo c6" id="b-routeinfo">${esc(routeInfo())}</p></div>`;
@@ -2041,7 +2049,7 @@ function renderStep(){
     const extra=!!(S.email||S.flight||S.hotel||S.hotelTo||S.notes||S.signTouched||S.child!=='none'||S.wheel!=='none');
     b.innerHTML=`${CONFIG.googleCount?`<p class="bk-trust">${gBadge()}</p>`:''}<p class="bk-need">${esc(t('bk.need'))}</p><div class="fgrid">
       ${fld('c3','b-name',t('f.name'),inp('b-name','name','text',S.name,` autocomplete="name" placeholder="${esc(t('ph.name'))}"`))}
-      ${fld('c3','b-phone',t('f.phone'),inp('b-phone','phone','tel',S.phone,` autocomplete="tel" inputmode="tel" placeholder="${esc(t('ph.phone'))}"`))}
+      ${fld('c3','b-phone',t('f.phone'),inp('b-phone','phone','tel',S.phone,` autocomplete="tel" inputmode="tel" placeholder="${northAmericanLocale?'+1 514 555 0123':esc(t('ph.phone'))}"`))}
       <details class="more c6" id="b-more"${extra?' open':''}><summary>${esc(t('bk.more'))}</summary><div class="fgrid">
       ${fld(showFlight?'c3':'c6','b-email',t('f.email'),inp('b-email','email','email',S.email,' autocomplete="email" inputmode="email"'))}
       ${showFlight?fld('c3','b-flight',flightLbl,inp('b-flight','flight','text',S.flight,` placeholder="${esc(t('ph.flight'))}" autocapitalize="characters"`)):''}
