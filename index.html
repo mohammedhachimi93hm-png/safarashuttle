@@ -340,6 +340,7 @@ button{font:inherit;color:inherit}
 /* bands */
 .band{padding-block:clamp(56px,8vw,96px)}
 .band.alt{background:var(--surface);border-block:1px solid var(--line)}
+.band.alt + .band.alt{border-top:0}
 .shead{display:grid;gap:12px;max-width:740px;margin-bottom:clamp(28px,4vw,44px)}
 .shead h2{font-size:clamp(1.9rem,3.6vw,2.8rem)}
 .shead h2::after{content:"";display:block;width:150px;height:14px;margin-top:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='14' viewBox='0 0 150 14'%3E%3Cg fill='%23D4A245'%3E%3Crect y='6.5' width='62' height='1'/%3E%3Crect x='88' y='6.5' width='62' height='1'/%3E%3Crect x='69' y='1' width='12' height='12'/%3E%3Crect x='69' y='1' width='12' height='12' transform='rotate(45 75 7)'/%3E%3C/g%3E%3C/svg%3E") no-repeat left center/150px 14px}
@@ -419,18 +420,6 @@ button{font:inherit;color:inherit}
 @keyframes draw{to{stroke-dashoffset:0}}
 .note{font-size:15.5px;color:var(--muted);margin-top:14px}
 
-/* trips */
-.trips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.trip{border:1px solid var(--line);border-top:4px solid var(--tc,var(--teal));border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
-.trip-top{display:flex;justify-content:space-between;gap:8px;font:700 13.5px var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
-.trip-top .dur{color:var(--brass)}
-.trip h3{font-weight:700;font-size:1.35rem;line-height:1.2}
-.trip p{color:var(--muted);font-size:16.5px;flex:1}
-.trip-more{align-self:flex-start;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--brass-hi);padding:2px 0}
-.trip-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding-top:14px;border-top:1px dashed var(--line);flex-wrap:wrap}
-@media (max-width:1020px){.trips{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.trips{grid-template-columns:minmax(0,1fr)}}
-
 /* prices */
 .tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
 table{width:100%;border-collapse:collapse;min-width:760px;font-variant-numeric:tabular-nums;font-weight:600}
@@ -466,9 +455,6 @@ td.rt{white-space:normal;min-width:210px}
 /* reviews */
 .revgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 @media (max-width:900px){.revgrid{grid-template-columns:minmax(0,1fr)}}
-.rev-empty{border:1px dashed var(--line);border-radius:18px;padding:32px 24px;text-align:center;background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:10px}
-.rev-empty h3{font:700 1.4rem var(--f-body)}
-.rev-empty p{color:var(--muted);max-width:46ch}
 .stars{color:var(--brass-hi);letter-spacing:2px}
 .stars.big{font-size:30px}
 /* note Google : badge du haut, bloc Avis, étape 3 de la réservation */
@@ -476,10 +462,32 @@ td.rt{white-space:normal;min-width:210px}
 .g-rate b{font-weight:800}
 .g-rate .stars{letter-spacing:1px}
 .g-rate:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
-.rev-empty.g-box{border-style:solid}
-.g-score{display:flex;align-items:center;gap:12px}
-.g-score b{font:800 2.6rem/1 var(--f-body);color:var(--ink)}
-.g-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.g-head,.g-person,.g-foot,.g-score,.g-btns{display:flex;align-items:center;gap:14px}
+.g-head{justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.g-score{font-size:16px;color:var(--muted)}
+.g-score b{font:800 3.15rem/1 var(--f-body);color:var(--ink)}
+.g-score .stars{font-size:22px;display:block;line-height:1.25}
+.g-btns{gap:10px;flex-wrap:wrap}
+.g-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g-review{background:var(--surface);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:22px;overflow-wrap:anywhere;box-shadow:0 3px 0 rgba(60,38,10,.04)}
+.g-person{gap:12px;max-width:100%}
+.g-person h3{font:700 1.05rem/1.3 var(--f-body);margin-bottom:3px}
+.g-initials{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#0e5a4a;color:#fffaf0;font:700 16px var(--f-body)}
+.g-review:nth-child(3n+2) .g-initials{background:#86472c}
+.g-review:nth-child(3n) .g-initials{background:#324c79}
+.g-review blockquote{margin:0;white-space:pre-line;font-size:16.5px;line-height:1.55}
+.g-no-text{color:var(--muted);font-style:italic}
+.g-origin{margin-top:auto;font:600 14px var(--f-body);text-decoration:none;color:var(--teal)}
+.g-origin:hover{text-decoration:underline}
+.g-foot{margin-top:24px;justify-content:center;flex-wrap:wrap;color:var(--muted)}
+#g-position{font:600 14px var(--f-mono)}
+#avis .shead{margin-bottom:22px}
+#avis .revgrid{margin-top:36px}
+#avis .cphotos{margin-top:0;order:1}
+#revform{order:2}
+#revlist:not([hidden]){margin-top:24px}
+@media(max-width:940px){.g-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g-cards{grid-template-columns:minmax(0,1fr);gap:14px}.g-review{padding:18px}.g-btns,.g-btns .btn{width:100%}#avis .cphotos{order:3}}
 .bk-trust{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 4px;font-size:15.5px;color:var(--ink)}
 .bk-trust b{font-weight:800}
 .bk-need{margin:0 0 14px;font-size:15.5px;color:var(--muted)}
@@ -656,6 +664,8 @@ a.copy{text-decoration:none;display:inline-block}
 #b-msg{width:100%;min-height:160px;font:13px/1.45 var(--f-mono);border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;z-index:200;box-shadow:var(--shadow)}
 </style>
+<script src="/booking-welcome.js" defer></script>
+<script src="/analytics.js?v=1" defer></script>
 </head>
 <body>
 
@@ -670,7 +680,6 @@ a.copy{text-decoration:none;display:inline-block}
         <li><a href="#flotte" data-i18n="nav.fleet">Nos voitures</a></li>
         <li><a href="#services" data-i18n="nav.services">Services</a></li>
         <li><a href="#carte" data-i18n="nav.map">Aéroports & hôtels</a></li>
-        <li><a href="#excursions" data-i18n="nav.trips">Excursions</a></li>
         <li><a href="#tarifs" data-i18n="nav.prices">Tarifs</a></li>
         <li><a href="#avis" data-i18n="nav.reviews">Avis</a></li>
         <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
@@ -703,7 +712,7 @@ a.copy{text-decoration:none;display:inline-block}
           </div>
         </form>
         <p class="lede" data-i18n="hero.lede"><!--pr-->Votre transfert en toute sérénité. Prix fixe, suivi du vol, accueil avec un panneau à votre nom.<!--/pr--></p>
-        <a class="g-rate" id="grate" href="https://www.google.com/maps?cid=6594830863827031958" target="_blank" rel="noopener"><!--pr--><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>· 25 avis Google</span><!--/pr--></a>
+        <a class="g-rate" id="grate" href="#avis"><!--pr--><span class="stars" aria-hidden="true">★★★★★</span><b>5,0</b><span>· 30 avis Google</span><!--/pr--></a>
       </div>
       <div class="hero-side">
         <aside class="contact-card wa-card" id="wacard" aria-label="WhatsApp"><!--pr--><p class="wa-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path><path d="M9 10.5h6M9 13.5h4"></path></svg><span>Réservez sur WhatsApp</span></p><p class="wa-sub">Envoyez votre trajet, nous répondons avec le prix.</p><div class="crow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path><path d="M9 10.5h6M9 13.5h4"></path></svg><div><span class="lab">WhatsApp et téléphone</span><span class="val">+212 6 61 52 15 19</span></div><button type="button" class="copy" data-copy="+212 6 61 52 15 19">Copier</button></div><a class="btn btn-brass" id="wa-hero" href="https://wa.me/212661521519?text=Bonjour%20Safara%20Shuttle%2C%20je%20souhaite%20r%C3%A9server%20%3A%20CMN%20%C2%B7%20A%C3%A9roport%20Casablanca%20Mohammed%20V%20%E2%86%92%20Casablanca%20%C2%B7%20Centre-ville%2C%20Casa-Port%2C%20le%20mar.%2017%20nov.%202026%20%C3%A0%2014%3A30%2C%202%20passager(s)." target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path><path d="M9 10.5h6M9 13.5h4"></path></svg>Ouvrir WhatsApp</a><!--/pr--></aside>
@@ -754,7 +763,7 @@ a.copy{text-decoration:none;display:inline-block}
   <section class="band alt" id="services">
     <div class="wrap">
       <div class="shead"><p class="eyebrow" data-i18n="svc.eyebrow">Services</p><h2 data-i18n="svc.title"><!--pr-->Un chauffeur pour chaque étape du voyage<!--/pr--></h2></div>
-      <div class="svc" id="svc"><!--pr--><article><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.6 12 3l1.5.6v6l7.5 4.3v2l-7.5-2.1v4l2 1.6V21L12 20.2 8.5 21v-1.6l2-1.6v-4L3 15.9v-2l7.5-4.3z"></path></svg><h3>Transferts aéroport</h3><p>Accueil aux arrivées, aide aux bagages, puis direct à votre hôtel.</p><button type="button" class="linkbtn" data-svc="air">Réserver</button></article><article><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"></path></svg><h3>Ville à ville</h3><p>Marrakech–Casablanca, Fès–Chefchaouen… porte à porte, sans changement.</p><button type="button" class="linkbtn" data-svc="city">Réserver</button></article><article><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.2"></circle><path d="M12 14.2V21M9.8 12H3.2M14.2 12h6.6"></path></svg><h3>Chauffeur à l’heure</h3><p>Voiture et chauffeur de 3 à 12 h : rendez-vous, shopping, mariage.</p><button type="button" class="linkbtn" data-svc="hour">Réserver</button></article><article><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20l7-12 4 6.5 2.5-4 5.5 9.5z"></path><path d="M8 10.5l1.5 1.5 1.5-1.5"></path></svg><h3>Excursions et circuits</h3><p>Atlas, désert, côte atlantique : à la journée ou sur plusieurs jours.</p><button type="button" class="linkbtn" data-svc="trip">Réserver</button></article><!--/pr--></div>
+      <div class="svc" id="svc"><!--pr--><article><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3.6 12 3l1.5.6v6l7.5 4.3v2l-7.5-2.1v4l2 1.6V21L12 20.2 8.5 21v-1.6l2-1.6v-4L3 15.9v-2l7.5-4.3z"></path></svg><h3>Transferts aéroport</h3><p>Accueil aux arrivées, aide aux bagages, puis direct à votre hôtel.</p><button type="button" class="linkbtn" data-svc="air">Réserver</button></article><article><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"></path></svg><h3>Ville à ville</h3><p>Marrakech–Casablanca, Fès–Chefchaouen… porte à porte, sans changement.</p><button type="button" class="linkbtn" data-svc="city">Réserver</button></article><article><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.2"></circle><path d="M12 14.2V21M9.8 12H3.2M14.2 12h6.6"></path></svg><h3>Chauffeur à l’heure</h3><p>Voiture et chauffeur de 3 à 12 h : rendez-vous, shopping, mariage.</p><button type="button" class="linkbtn" data-svc="hour">Réserver</button></article><article id="excursions"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 20l7-12 4 6.5 2.5-4 5.5 9.5z"></path><path d="M8 10.5l1.5 1.5 1.5-1.5"></path></svg><h3>Excursions et circuits</h3><p>Atlas, désert, côte atlantique : à la journée ou sur plusieurs jours.</p><button type="button" class="linkbtn" data-svc="trip">Réserver</button></article><!--/pr--></div>
     </div>
   </section>
 
@@ -780,13 +789,6 @@ a.copy{text-decoration:none;display:inline-block}
     </div>
   </section>
 
-  <section class="band" id="excursions">
-    <div class="wrap">
-      <div class="shead"><p class="eyebrow" data-i18n="trips.eyebrow"><!--pr-->Excursions<!--/pr--></p><h2 data-i18n="trips.title"><!--pr-->Partez à la journée avec votre chauffeur<!--/pr--></h2><p data-i18n="trips.lede"><!--pr-->Prix par voiture, pas par personne. Le chauffeur vous attend pendant les visites.<!--/pr--></p></div>
-      <div class="trips" id="trips"><!--pr--><article class="trip" style="--tc:var(--brass-hi)"><div class="trip-top"><span>Départ Casablanca</span><span class="dur">8 h</span></div><h3>Rabat, la capitale</h3><p>La tour Hassan, le mausolée Mohammed V et les ruelles bleues de la kasbah des Oudayas.</p><div class="trip-foot"><div class="from">À partir de<b>1 860 MAD</b>par berline</div><button type="button" class="btn btn-ghost btn-sm" data-trip="rabat">Réserver</button></div></article><article class="trip" style="--tc:var(--teal)"><div class="trip-top"><span>Départ Casablanca</span><span class="dur">8 h</span></div><h3>El Jadida et Azemmour</h3><p>La cité portugaise classée à l’UNESCO, sa citerne et ses remparts, puis la médina d’Azemmour.</p><div class="trip-foot"><div class="from">À partir de<b>2 060 MAD</b>par berline</div><button type="button" class="btn btn-ghost btn-sm" data-trip="eljadida">Réserver</button></div></article><article class="trip" style="--tc:var(--terra)"><div class="trip-top"><span>Départ Casablanca</span><span class="dur">13 h</span></div><h3>Marrakech à la journée</h3><p>La Koutoubia, les souks et la place Jemaa el-Fna, retour à Casablanca le soir.</p><div class="trip-foot"><div class="from">À partir de<b>4 070 MAD</b>par berline</div><button type="button" class="btn btn-ghost btn-sm" data-trip="marrakech">Réserver</button></div></article><article class="trip" style="--tc:var(--brass-hi)"><div class="trip-top"><span>Départ Casablanca</span><span class="dur">13 h</span></div><h3>Meknès et Volubilis</h3><p>Les ruines romaines de Volubilis et la ville impériale de Meknès, avec la porte Bab Mansour.</p><div class="trip-foot"><div class="from">À partir de<b>4 270 MAD</b>par berline</div><button type="button" class="btn btn-ghost btn-sm" data-trip="meknes">Réserver</button></div></article><article class="trip" style="--tc:var(--majorelle)"><div class="trip-top"><span>Départ Casablanca</span><span class="dur">2 jours</span></div><h3>Chefchaouen, la ville bleue</h3><p>Deux jours dans les ruelles bleues du Rif, une nuit sur place, retour par Rabat.</p><a class="trip-more" href="excursion/chefchaouen-depuis-casablanca.html">Voir le programme</a><div class="trip-foot"><div class="from">À partir de<b>6 670 MAD</b>par berline</div><button type="button" class="btn btn-ghost btn-sm" data-trip="chefchaouen">Réserver</button></div></article><article class="trip" style="--tc:var(--terra)"><div class="trip-top"><span>Départ Casablanca</span><span class="dur">4 jours</span></div><h3>Désert de Merzouga</h3><p>Quatre jours par Marrakech, le col du Tichka, les gorges du Dadès et les dunes de l’Erg Chebbi.</p><a class="trip-more" href="excursion/desert-merzouga-depuis-casablanca.html">Voir le programme</a><div class="trip-foot"><div class="from">À partir de<b>14 410 MAD</b>par berline</div><button type="button" class="btn btn-ghost btn-sm" data-trip="merzouga">Réserver</button></div></article><!--/pr--></div>
-    </div>
-  </section>
-
   <section class="band alt" id="tarifs">
     <div class="wrap">
       <div class="shead"><p class="eyebrow" data-i18n="prices.eyebrow"><!--pr-->Tarifs<!--/pr--></p><h2 data-i18n="prices.title"><!--pr-->Tarifs au départ de Casablanca<!--/pr--></h2><p data-i18n="prices.lede"><!--pr-->Prix fixe par voiture, carburant et péages compris. Nuit (22 h – 6 h) : +20 %.<!--/pr--></p></div>
@@ -808,15 +810,26 @@ a.copy{text-decoration:none;display:inline-block}
 
   <section class="band" id="avis">
     <div class="wrap">
-      <div class="shead"><p class="eyebrow" data-i18n="rev.eyebrow">Avis clients</p><h2 data-i18n="rev.title"><!--pr-->Ce que disent nos clients<!--/pr--></h2><p data-i18n="rev.lede"><!--pr-->Votre avis est publié après vérification.<!--/pr--></p></div>
-      <div class="revgrid"><div id="revlist"><!--pr--><div class="rev-empty g-box"><div class="g-score"><b>5,0</b><span class="stars big" aria-hidden="true">★★★★★</span></div><h3>25 avis sur Google</h3><p>Nos clients notent leur trajet sur notre fiche Google Maps.</p><div class="g-btns"><a class="btn btn-primary" href="https://www.google.com/maps?cid=6594830863827031958" target="_blank" rel="noopener">Lire les avis</a><a class="btn btn-ghost" href="https://search.google.com/local/writereview?placeid=ChIJryN0Y5U3pg0Rllcx0LqLhVs" target="_blank" rel="noopener">Donner votre avis sur Google</a></div></div><!--/pr--></div><form class="revform" id="revform" novalidate><!--pr--><h3>Laisser un avis</h3><div class="fgrid">
+      <div class="shead"><p class="eyebrow" data-i18n="rev.eyebrow">Avis clients</p><h2 data-i18n="rev.title"><!--pr-->Ce que disent nos clients<!--/pr--></h2><p data-i18n="rev.lede"><!--pr-->Les avis Google les plus récents, dans la langue de chaque voyageur.<!--/pr--></p></div>
+      <div class="g-head">
+        <div class="g-score" id="g-total"><b>5,0</b><div><span class="stars" aria-label="5/5">★★★★★</span><div>30 avis sur Google</div></div></div>
+        <div class="g-btns">
+          <a id="g-open" class="btn btn-ghost btn-sm" href="https://www.google.com/maps?cid=6594830863827031958" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a>
+          <a id="g-write" class="btn btn-primary btn-sm" href="https://search.google.com/local/writereview?placeid=ChIJryN0Y5U3pg0Rllcx0LqLhVs" target="_blank" rel="noopener noreferrer">Donner votre avis sur Google</a>
+        </div>
+      </div>
+      <div class="g-cards" id="g-cards"></div>
+      <div class="g-foot" id="g-foot" hidden><button id="g-expand" type="button" class="btn btn-ghost btn-sm" aria-controls="g-cards" hidden>Voir plus d’avis</button><span id="g-position" role="status"></span></div>
+      <div class="revs" id="revlist" hidden></div>
+      <div class="revgrid"><form class="revform" id="revform" novalidate><!--pr--><h3>Laisser un avis</h3><div class="fgrid">
     <div class="field c3"><div class="fhead"><label for="r-name">Nom complet</label></div><input id="r-name" type="text" autocomplete="name"></div>
     <div class="field c3"><div class="fhead"><label for="r-from">Ville ou pays</label></div><input id="r-from" type="text" placeholder="ex. Lyon, France"></div>
     <div class="field c6"><span class="flabel">Votre note</span><div class="rate" role="radiogroup" aria-label="Votre note"><input type="radio" name="r-stars" id="r-s5" value="5" checked=""><label for="r-s5" title="5/5">★</label><input type="radio" name="r-stars" id="r-s4" value="4"><label for="r-s4" title="4/5">★</label><input type="radio" name="r-stars" id="r-s3" value="3"><label for="r-s3" title="3/5">★</label><input type="radio" name="r-stars" id="r-s2" value="2"><label for="r-s2" title="2/5">★</label><input type="radio" name="r-stars" id="r-s1" value="1"><label for="r-s1" title="1/5">★</label></div></div>
     <div class="field c6"><div class="fhead"><label for="r-text">Votre avis</label></div><textarea id="r-text" maxlength="600"></textarea></div>
     <div class="field c6"><label for="r-photo">Votre photo (facultatif)</label><div class="photo-pick"><input id="r-photo" type="file" accept="image/*"><img class="photo-prev" id="r-prev" alt="" hidden=""></div><span class="photo-hint">Une photo de votre voyage avec nous. Elle s’affiche avec votre avis après vérification.</span></div></div>
-    <div class="rev-actions"><button type="submit" class="btn btn-primary">Envoyer mon avis</button><p class="after" id="r-status" role="status" hidden=""></p></div><!--/pr--></form></div>
+    <div class="rev-actions"><button type="submit" class="btn btn-primary">Envoyer mon avis</button><p class="after" id="r-status" role="status" hidden=""></p></div><!--/pr--></form>
       <div class="cphotos" id="cphotos"><!--pr--><h3>Nos clients en voyage</h3><div class="cp-empty"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20c1-4 4-6 7-6s6 2 7 6"></path></svg><span>Les photos de nos clients apparaîtront ici. Ajoutez la vôtre avec votre avis.</span></div><!--/pr--></div>
+      </div>
     </div>
   </section>
 
@@ -889,6 +902,7 @@ a.copy{text-decoration:none;display:inline-block}
       <a href="#top" data-i18n="footer.cgv">Conditions de vente</a>
       <a href="transfert/" data-href-en="en/transfers/" data-i18n="footer.routes">Trajets et prix</a>
       <a href="chauffeur-prive-casablanca.html" data-href-en="en/private-driver-casablanca.html" data-i18n="footer.driver">Chauffeur privé</a>
+      <a href="guide/arrivee-casablanca-etats-unis-canada.html" data-href-en="en/guide/casablanca-airport-transfer-usa-canada.html" data-i18n="footer.na">Vols des États-Unis et du Canada</a>
       <a href="guide/aeroport-casablanca-centre-ville.html" data-href-en="en/guide/casablanca-airport-to-city-center.html" data-i18n="footer.guide">Aéroport → centre-ville : train ou taxi ?</a>
       <a href="excursion/chefchaouen-depuis-casablanca.html" data-href-en="en/tours/chefchaouen-from-casablanca.html" data-i18n="footer.chaouen">Excursion à Chefchaouen</a>
       <a href="excursion/desert-merzouga-depuis-casablanca.html" data-href-en="en/tours/merzouga-desert-tour-from-casablanca.html" data-i18n="footer.desert">Circuit désert de Merzouga</a>
@@ -942,7 +956,7 @@ const CONFIG = {
   logUrl: 'https://script.google.com/macros/s/AKfycbxuzFwxHQ-AX0AoyJDBjRI_ZrmDWsRnsY-phxdKLYuuHnbve23sYb88_1NnLqZVxf7f/exec',
   googleReviewsUrl: 'https://search.google.com/local/writereview?placeid=ChIJryN0Y5U3pg0Rllcx0LqLhVs',   // laisser un avis sur la fiche Google
   googleMapsUrl: 'https://www.google.com/maps?cid=6594830863827031958',   // fiche Google Maps : lire les avis
-  googleRating: 5.0, googleCount: 25,   // note et nombre d'avis de la fiche Google (vus le 16/11/2026) : à mettre à jour quand ils changent
+  googleRating: 5.0, googleCount: 30, // Fallback when the review feed is unavailable.
   mapsUrl: 'https://www.google.com/maps/dir/?api=1&destination=33.457348,-7.514808',   // itinéraire vers l'agence (depuis la position du client)
   mapsQuery: '33.457348,-7.514808',          // position de l'agence (Mediouna), carte Google dans le site
   address: 'Mediouna 29490, Grand Casablanca, Maroc',
@@ -1118,25 +1132,17 @@ const ZONES = [
 /* ====== Excursions ====== */
 const TRIPS = [
   {id:'rabat', from:'Casablanca', km:190, hours:8, days:1,
-   name:{fr:'Rabat, la capitale',en:'Rabat, the capital'},
-   desc:{fr:'La tour Hassan, le mausolée Mohammed V et les ruelles bleues de la kasbah des Oudayas.',en:'Hassan Tower, the Mohammed V Mausoleum and the blue lanes of the Kasbah of the Udayas.'}},
+   name:{fr:'Rabat, la capitale',en:'Rabat, the capital'}},
   {id:'eljadida', from:'Casablanca', km:220, hours:8, days:1,
-   name:{fr:'El Jadida et Azemmour',en:'El Jadida and Azemmour'},
-   desc:{fr:'La cité portugaise classée à l’UNESCO, sa citerne et ses remparts, puis la médina d’Azemmour.',en:'The UNESCO-listed Portuguese city, its cistern and ramparts, then the Azemmour medina.'}},
+   name:{fr:'El Jadida et Azemmour',en:'El Jadida and Azemmour'}},
   {id:'marrakech', from:'Casablanca', km:490, hours:13, days:1,
-   name:{fr:'Marrakech à la journée',en:'Marrakech day trip'},
-   desc:{fr:'La Koutoubia, les souks et la place Jemaa el-Fna, retour à Casablanca le soir.',en:'The Koutoubia, the souks and Jemaa el-Fna square, back in Casablanca by evening.'}},
+   name:{fr:'Marrakech à la journée',en:'Marrakech day trip'}},
   {id:'meknes', from:'Casablanca', km:520, hours:13, days:1,
-   name:{fr:'Meknès et Volubilis',en:'Meknes and Volubilis'},
-   desc:{fr:'Les ruines romaines de Volubilis et la ville impériale de Meknès, avec la porte Bab Mansour.',en:'The Roman ruins of Volubilis and the imperial city of Meknes, with the Bab Mansour gate.'}},
+   name:{fr:'Meknès et Volubilis',en:'Meknes and Volubilis'}},
   {id:'chefchaouen', from:'Casablanca', km:700, hours:0, days:2,
-   name:{fr:'Chefchaouen, la ville bleue',en:'Chefchaouen, the blue town'},
-   page:{fr:'excursion/chefchaouen-depuis-casablanca.html',en:'en/tours/chefchaouen-from-casablanca.html'},
-   desc:{fr:'Deux jours dans les ruelles bleues du Rif, une nuit sur place, retour par Rabat.',en:'Two days in the blue lanes of the Rif, one night there, back via Rabat.'}},
+   name:{fr:'Chefchaouen, la ville bleue',en:'Chefchaouen, the blue town'}},
   {id:'merzouga', from:'Casablanca', km:1600, hours:0, days:4,
-   name:{fr:'Désert de Merzouga',en:'Merzouga Desert'},
-   page:{fr:'excursion/desert-merzouga-depuis-casablanca.html',en:'en/tours/merzouga-desert-tour-from-casablanca.html'},
-   desc:{fr:'Quatre jours par Marrakech, le col du Tichka, les gorges du Dadès et les dunes de l’Erg Chebbi.',en:'Four days via Marrakech, the Tichka pass, the Dades gorges and the Erg Chebbi dunes.'}}
+   name:{fr:'Désert de Merzouga',en:'Merzouga Desert'}}
 ];
 const TRIP = Object.fromEntries(TRIPS.map(x=>[x.id,x]));
 
@@ -1147,7 +1153,6 @@ const ROUTES = [
   ['casa-centre','tetouan'],['casa-centre','tanger-centre'],['casa-centre','chefchaouen'],['casa-centre','agadir-baie'],['casa-centre','dakhla-lagune']
 ];
 const TABLE_CLASSES = ['eco','vito','prem','bus'];
-const TRIP_COLOR = {rabat:'brass-hi',eljadida:'teal',marrakech:'terra',meknes:'brass-hi',chefchaouen:'majorelle',merzouga:'terra'};
 
 /* ====== Villes du hero (fond zellige, sans photo : img vide) ====== */
 const HERO_CITIES = [
@@ -1178,7 +1183,7 @@ const MA_CITIES = [
 /* ====== Textes FR / EN ====== */
 const I18N = {
 fr:{
- 'nav.install':'Installer l’app','nav.services':'Services','nav.fleet':'Nos voitures','nav.map':'Aéroports & hôtels','nav.trips':'Excursions','nav.prices':'Tarifs','nav.faq':'FAQ','nav.contact':'Contact',
+ 'nav.install':'Installer l’app','nav.services':'Services','nav.fleet':'Nos voitures','nav.map':'Aéroports & hôtels','nav.prices':'Tarifs','nav.faq':'FAQ','nav.contact':'Contact',
  'cta.book':'Réserver','menu':'Menu',
  'hero.eyebrow':'Chauffeur privé · Prix fixe · 24h/24',
  'hero.title':'Transfert aéroport Casablanca, partout au Maroc',
@@ -1205,7 +1210,7 @@ fr:{
  'bk.mailOk':'E-mail envoyé à {mail}. Nous vous répondons sur WhatsApp et par e-mail.',
  'bk.mailFail':'L’e-mail n’est pas parti. Votre demande WhatsApp suffit, ou écrivez à',
  'mail.subject':'Nouvelle réservation {ref} · {brand}','mail.auto':'Merci ! Nous avons bien reçu votre demande {ref}. Nous vous confirmons très vite sur WhatsApp et par e-mail. {brand}',
- 'rev.eyebrow':'Avis clients','rev.title':'Ce que disent nos clients','rev.lede':'Votre avis est publié après vérification.',
+ 'rev.eyebrow':'Avis clients','rev.title':'Ce que disent nos clients','rev.lede':'Les avis Google les plus récents, dans la langue de chaque voyageur.',
  'rev.emptyT':'Les premiers avis arrivent','rev.emptyP':'Soyez parmi les premiers à donner votre avis.','rev.google':'Donner votre avis sur Google',
  'rev.formT':'Laisser un avis','rev.from':'Ville ou pays','rev.fromPh':'ex. Lyon, France','rev.rating':'Votre note','rev.text':'Votre avis','rev.send':'Envoyer mon avis',
  'rev.ok':'Merci ! Votre avis sera publié après vérification.','rev.fail':'L’envoi n’a pas marché. Envoyez votre avis sur','rev.err':'Indiquez votre nom et quelques mots sur votre trajet.',
@@ -1247,15 +1252,14 @@ fr:{
  'map.airport':'Aéroport',
  'map.ocean':'OCÉAN ATLANTIQUE','map.sea':'MER MÉDITERRANÉE','map.atlas':'Haut Atlas','map.aria':'Carte des aéroports et des villes desservies au Maroc',
  'book':'Réserver',
- 'trips.eyebrow':'Excursions','trips.title':'Partez à la journée avec votre chauffeur','trips.lede':'Prix par voiture, pas par personne. Le chauffeur vous attend pendant les visites.',
- 'trips.fromCity':'Départ {c}','days':'{n} jours','perCar':'par berline','trips.more':'Voir le programme',
+ 'trips.fromCity':'Départ {c}','days':'{n} jours',
  'prices.eyebrow':'Tarifs','prices.title':'Tarifs au départ de Casablanca','prices.lede':'Prix fixe par voiture, carburant et péages compris. Nuit (22 h – 6 h) : +20 %.',
  'th.route':'Trajet',
  'prices.note':'Le prix est en dirhams ; l’euro ou le dollar est indicatif. Votre trajet n’est pas dans le tableau ? Calculez-le plus haut.',
  'faq.eyebrow':'FAQ','faq.title':'Questions fréquentes',
  'contact.eyebrow':'Contact','contact.title':'Une question avant de réserver ?','contact.p':'Écrivez-nous sur WhatsApp en français, anglais ou arabe. Devis sur mesure pour groupes, mariages et séminaires.',
  'contact.wa':'WhatsApp et téléphone','contact.phone':'Téléphone','contact.mail':'E-mail','contact.ig':'Instagram','contact.fb':'Facebook','contact.follow':'Suivre','contact.open':'Écrire sur WhatsApp','copy':'Copier','copied':'Copié','copyFail':'Copie impossible : sélectionnez le texte',
- 'footer.lic':'Agrément transport touristique n° {n}','footer.rights':'Tous droits réservés.','footer.legal':'Mentions légales','footer.cgv':'Conditions de vente','footer.privacy':'Confidentialité','footer.routes':'Trajets et prix','footer.driver':'Chauffeur privé','footer.guide':'Aéroport → centre-ville : train ou taxi ?','footer.chaouen':'Excursion à Chefchaouen','footer.desert':'Circuit désert de Merzouga',
+ 'footer.lic':'Agrément transport touristique n° {n}','footer.rights':'Tous droits réservés.','footer.legal':'Mentions légales','footer.cgv':'Conditions de vente','footer.privacy':'Confidentialité','footer.routes':'Trajets et prix','footer.driver':'Chauffeur privé','footer.na':'Vols des États-Unis et du Canada','footer.guide':'Aéroport → centre-ville : train ou taxi ?','footer.chaouen':'Excursion à Chefchaouen','footer.desert':'Circuit désert de Merzouga',
  'bk.title':'Réservation','bk.close':'Fermer',
  'step.1':'Trajet','step.2':'Voiture','step.3':'Vos infos','step.4':'Résumé',
  'bk.next':'Continuer','bk.back':'Retour','bk.total':'Total','bk.need':'Il nous faut seulement votre nom et votre WhatsApp.','bk.more':'Ajouter des détails (facultatif)','grev.badge':'{n} avis Google','grev.count':'{n} avis sur Google','grev.p':'Nos clients notent leur trajet sur notre fiche Google Maps.','grev.see':'Lire les avis',
@@ -1273,7 +1277,7 @@ fr:{
  'dur.m':'{m} min'
 },
 en:{
- 'nav.install':'Install the app','nav.services':'Services','nav.fleet':'Our cars','nav.map':'Airports & hotels','nav.trips':'Day trips','nav.prices':'Prices','nav.faq':'FAQ','nav.contact':'Contact',
+ 'nav.install':'Install the app','nav.services':'Services','nav.fleet':'Our cars','nav.map':'Airports & hotels','nav.prices':'Prices','nav.faq':'FAQ','nav.contact':'Contact',
  'cta.book':'Book','menu':'Menu',
  'hero.eyebrow':'Private driver · Fixed price · 24/7',
  'hero.title':'Casablanca airport transfers, anywhere in Morocco',
@@ -1300,7 +1304,7 @@ en:{
  'bk.mailOk':'Email sent to {mail}. We will reply on WhatsApp and by email.',
  'bk.mailFail':'The email could not be sent. Your WhatsApp request is enough, or write to',
  'mail.subject':'New booking {ref} · {brand}','mail.auto':'Thank you! We received your request {ref}. We will confirm shortly on WhatsApp and by email. {brand}',
- 'rev.eyebrow':'Guest reviews','rev.title':'What our guests say','rev.lede':'Your review is published once checked.',
+ 'rev.eyebrow':'Guest reviews','rev.title':'What our guests say','rev.lede':'The latest Google reviews, in each traveller’s own words.',
  'rev.emptyT':'First reviews coming soon','rev.emptyP':'Be one of the first to leave a review.','rev.google':'Leave a review on Google',
  'rev.formT':'Leave a review','rev.from':'City or country','rev.fromPh':'e.g. London, UK','rev.rating':'Your rating','rev.text':'Your review','rev.send':'Send my review',
  'rev.ok':'Thank you! Your review will be published once checked.','rev.fail':'Sending failed. Send your review on','rev.err':'Enter your name and a few words about your trip.',
@@ -1342,15 +1346,14 @@ en:{
  'map.airport':'Airport',
  'map.ocean':'ATLANTIC OCEAN','map.sea':'MEDITERRANEAN SEA','map.atlas':'High Atlas','map.aria':'Map of the airports and cities we serve in Morocco',
  'book':'Book',
- 'trips.eyebrow':'Day trips','trips.title':'Day trips with your own chauffeur','trips.lede':'Price per car, not per person. Your chauffeur waits while you visit.',
- 'trips.fromCity':'From {c}','days':'{n} days','perCar':'per sedan','trips.more':'See the itinerary',
+ 'trips.fromCity':'From {c}','days':'{n} days',
  'prices.eyebrow':'Prices','prices.title':'Prices from Casablanca','prices.lede':'Fixed price per car, fuel and tolls included. Night (10 pm – 6 am): +20%.',
  'th.route':'Route',
  'prices.note':'Prices are in dirhams; euro or dollar amounts are approximate. Route not in the table? Get its price above.',
  'faq.eyebrow':'FAQ','faq.title':'Common questions',
  'contact.eyebrow':'Contact','contact.title':'A question before you book?','contact.p':'Message us on WhatsApp in English, French or Arabic. Custom quotes for groups, weddings and seminars.',
  'contact.wa':'WhatsApp and phone','contact.phone':'Phone','contact.mail':'Email','contact.ig':'Instagram','contact.fb':'Facebook','contact.follow':'Follow','contact.open':'Message us on WhatsApp','copy':'Copy','copied':'Copied','copyFail':'Copy blocked: select the text instead',
- 'footer.lic':'Tourist transport licence no. {n}','footer.rights':'All rights reserved.','footer.legal':'Legal notice','footer.cgv':'Terms of sale','footer.privacy':'Privacy','footer.routes':'Routes and prices','footer.driver':'Private driver','footer.guide':'Airport → city: train or taxi?','footer.chaouen':'Chefchaouen tour','footer.desert':'Merzouga desert tour',
+ 'footer.lic':'Tourist transport licence no. {n}','footer.rights':'All rights reserved.','footer.legal':'Legal notice','footer.cgv':'Terms of sale','footer.privacy':'Privacy','footer.routes':'Routes and prices','footer.driver':'Private driver','footer.na':'Flying from the USA or Canada','footer.guide':'Airport → city: train or taxi?','footer.chaouen':'Chefchaouen tour','footer.desert':'Merzouga desert tour',
  'bk.title':'Booking','bk.close':'Close',
  'step.1':'Route','step.2':'Car','step.3':'Your details','step.4':'Summary',
  'bk.next':'Continue','bk.back':'Back','bk.total':'Total','bk.need':'We only need your name and WhatsApp number.','bk.more':'Add details (optional)','grev.badge':'{n} Google reviews','grev.count':'{n} reviews on Google','grev.p':'Our guests rate their ride on our Google Maps listing.','grev.see':'Read the reviews',
@@ -1388,7 +1391,8 @@ const FAQ = [
 /* ====== Outils ====== */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let LANG='fr';
+const northAmericanLocale=/^(?:en|fr)-(US|CA)$/i.test(navigator.language);
+let LANG=northAmericanLocale && /^en-/i.test(navigator.language) ? 'en' : 'fr';
 try{const s=localStorage.getItem('siyaha-lang'); if(s==='fr'||s==='en') LANG=s;}catch(e){}
 const locale=()=>LANG==='fr'?'fr-FR':'en-GB';
 function t(k,v){let s=(I18N[LANG]&&I18N[LANG][k]!=null)?I18N[LANG][k]:(I18N.fr[k]!=null?I18N.fr[k]:k); if(v) Object.keys(v).forEach(a=>{s=s.split('{'+a+'}').join(v[a]);}); return s;}
@@ -1403,11 +1407,15 @@ const FX=(()=>{
   if(!tz){ const r=((navigator.language||'').split('-')[1]||'').toUpperCase(); if(r==='MA') return 'MAD'; if(['US','CA','MX','BR','AR','CO','CL','PE'].includes(r)) return 'USD'; }
   return 'EUR';
 })();
-const fmtFX=n=>FX==='MAD'?'':'≈ '+new Intl.NumberFormat(locale(),{style:'currency',currency:FX,maximumFractionDigits:0}).format(Math.round(n*(FX==='USD'?CONFIG.usdPerMad:CONFIG.eurPerMad)));
+const fmtFX=n=>FX==='MAD'?'':'≈ '+new Intl.NumberFormat(locale(),{style:'currency',currency:FX,currencyDisplay:FX==='USD'?'code':'symbol',maximumFractionDigits:0}).format(Math.round(n*(FX==='USD'?CONFIG.usdPerMad:CONFIG.eurPerMad)));
 function fmtDur(min){const h=Math.floor(min/60),m=min%60; if(!h) return t('dur.m',{m}); return m?`${h} h ${String(m).padStart(2,'0')}`:`${h} h`;}
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-const todayStr=()=>ymd(new Date());
-function addDays(n){const d=new Date(); d.setDate(d.getDate()+n); return ymd(d);}
+// All pickup dates are local to Morocco, even when the customer books from abroad.
+function todayStr(){
+  try { return new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Casablanca',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }
+  catch { return ymd(new Date()); }
+}
+function addDays(n){const d=new Date(todayStr()+'T12:00:00Z'); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10);}
 function fmtDate(s){try{return new Date(s+'T12:00:00').toLocaleDateString(locale(),{weekday:'short',day:'numeric',month:'short',year:'numeric'});}catch(e){return s;}}
 
 const ICONS={
@@ -1634,7 +1642,7 @@ function renderTrust(){
 }
 function renderServices(){
   const items=[['plane','svc.air','air'],['route','svc.city','city'],['wheel','svc.hour','hour'],['mountain','svc.trip','trip']];
-  $('#svc').innerHTML=items.map(([i,k,act])=>`<article>${ic(i)}<h3>${esc(t(k))}</h3><p>${esc(t(k+'.p'))}</p><button type="button" class="linkbtn" data-svc="${act}">${esc(t('svc.book'))}</button></article>`).join('');
+  $('#svc').innerHTML=items.map(([i,k,act])=>`<article${act==='trip'?' id="excursions"':''}>${ic(i)}<h3>${esc(t(k))}</h3><p>${esc(t(k+'.p'))}</p><button type="button" class="linkbtn" data-svc="${act}">${esc(t('svc.book'))}</button></article>`).join('');
 }
 function renderFleet(){
   $('#fleet').innerHTML=CLASSES.map(c=>`<article class="car"><div class="car-art">${carArt(c)}</div><div class="car-body">
@@ -1697,10 +1705,7 @@ function renderMap(){
 }
 function selectAirport(id){MAP_SEL=id; renderMap(); $$('#board [data-board]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.board===id));}
 
-/* ====== Excursions, tarifs, FAQ, contact ====== */
-function renderTrips(){
-  $('#trips').innerHTML=TRIPS.map(x=>{const p=r10(tripBase(x)); return `<article class="trip" style="--tc:var(--${TRIP_COLOR[x.id]||'teal'})"><div class="trip-top"><span>${esc(t('trips.fromCity',{c:L(x.from)}))}</span><span class="dur">${x.days>1?esc(t('days',{n:x.days})):x.hours+' h'}</span></div><h3>${esc(L(x.name))}</h3><p>${esc(L(x.desc))}</p>${x.page?`<a class="trip-more" href="${L(x.page)}">${esc(t('trips.more'))}</a>`:''}<div class="trip-foot"><div class="from">${esc(t('from'))}<b>${fmtMAD(p)}</b>${esc(t('perCar'))}</div><button type="button" class="btn btn-ghost btn-sm" data-trip="${x.id}">${esc(t('book'))}</button></div></article>`;}).join('');
-}
+/* ====== Tarifs, FAQ, contact ====== */
 function renderPrices(){
   const head=`<thead><tr><th>${esc(t('th.route'))}</th><th class="num">km</th>${TABLE_CLASSES.map(c=>`<th class="num">${esc(L(CLASS[c].name))}<small>${esc(L(CLASS[c].model).replace(/ ou similaire| or similar/,''))}</small></th>`).join('')}<th><span hidden>${esc(t('book'))}</span></th></tr></thead>`;
   const rows=ROUTES.map(([f,to])=>{const km=roadKm(f,to); const s={type:'transfer',from:f,to,time:'12:00'}; return `<tr><td class="rt"><b>${esc(shortLabel(f))} → ${esc(shortLabel(to))}</b><span>${esc(fmtDur(driveMin(km)))}</span></td><td class="num">${km}</td>${TABLE_CLASSES.map(c=>`<td class="num">${fmtMAD(quote(s,c).total)}</td>`).join('')}<td><button type="button" class="btn btn-ghost btn-sm" data-route="${f}|${to}">${esc(t('book'))}</button></td></tr>`;}).join('');
@@ -1767,15 +1772,64 @@ function renderCalcOut(){
 }
 
 /* ====== Avis clients (réels uniquement) ====== */
-/* Note de la fiche Google : CONFIG.googleRating et CONFIG.googleCount */
+/* Google Maps reviews, in the original language, newest first. */
+let googleReviews = [];
+let reviewLimit = 6;
 const gScore=()=>CONFIG.googleRating.toFixed(1).replace('.',LANG==='fr'?',':'.');
-const gBadge=()=>`<span class="stars" aria-hidden="true">★★★★★</span><b>${gScore()}</b><span>· ${esc(t('grev.badge',{n:CONFIG.googleCount}))}</span>`;
+function reviewStars(score){
+  const n=Math.max(0,Math.min(5,Math.round(score)));
+  return `<span class="stars" role="img" aria-label="${score}/5">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span>`;
+}
+const gBadge=()=>`${reviewStars(CONFIG.googleRating)}<b>${gScore()}</b><span>· ${esc(t('grev.badge',{n:CONFIG.googleCount}))}</span>`;
+function googleCard(r) {
+  const initials=r.name.trim().split(/\s+/u).slice(0,2).map(p=>Array.from(p)[0]).join('').toUpperCase();
+  return `<article class="g-review">
+    <div class="g-person"><span class="g-initials" aria-hidden="true">${esc(initials)}</span>
+    <div><h3 dir="auto">${esc(r.name)}</h3>${reviewStars(r.stars)}</div></div>
+    ${r.text ? `<blockquote dir="auto">${esc(r.text)}</blockquote>` : `<p class="g-no-text">${LANG==='fr'?'Note sans commentaire':'Rating only'}</p>`}
+    <a class="g-origin" href="${esc(CONFIG.googleMapsUrl)}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+  </article>`;
+}
+function renderGoogleReviews(){
+  const french=LANG==='fr', n=CONFIG.googleCount;
+  const gr=$('#grate'); gr.hidden=!n; gr.innerHTML=n?gBadge():'';
+  const bk=$('.bk-trust'); if(bk) bk.innerHTML=gBadge();
+  $('#g-total').innerHTML=`<b>${gScore()}</b><div>${reviewStars(CONFIG.googleRating)}<div>${esc(t('grev.count',{n}))}</div></div>`;
+  $('#g-open').textContent=french?'Voir sur Google Maps':'View on Google Maps';
+  $('#g-write').textContent=t('rev.google');
+  $('#g-cards').innerHTML=googleReviews.slice(0,reviewLimit).map(googleCard).join('');
+  const btn=$('#g-expand');
+  btn.hidden=googleReviews.length<=6;
+  const remaining=googleReviews.length-reviewLimit;
+  btn.textContent=remaining>0?(french?'Voir plus d’avis':'Show more reviews')+' ('+remaining+')':(french?'Voir moins':'Show fewer');
+  $('#g-position').textContent=googleReviews.length ? Math.min(googleReviews.length,reviewLimit)+' / '+googleReviews.length : '';
+  $('#g-foot').hidden=!googleReviews.length;
+}
+$('#g-expand').addEventListener('click',()=>{
+  const fold=reviewLimit>=googleReviews.length;
+  const start=reviewLimit;
+  reviewLimit=fold?6:reviewLimit+6;
+  renderGoogleReviews();
+  const card=$('#g-cards').children[fold?0:start];
+  if(card){card.tabIndex=-1; card.focus({preventScroll:true}); card.scrollIntoView({block:'start'});}
+});
+async function loadGoogleReviews(){
+  try {
+    const response=await fetch('/google-reviews.json',{cache:'no-cache'});
+    if(!response.ok) return;
+    const list=await response.json();
+    if(!Array.isArray(list)||!list.length||!list.every(r=>r&&typeof r.name==='string'&&r.name.trim()&&typeof r.text==='string'&&Number.isInteger(r.stars)&&r.stars>=1&&r.stars<=5)) return;
+    googleReviews=list;
+    CONFIG.googleCount=list.length;
+    CONFIG.googleRating=Math.round(10*list.reduce((sum,r)=>sum+r.stars,0)/list.length)/10;
+    renderGoogleReviews();
+  } catch { /* Keep the direct Google Maps links available offline. */ }
+}
 function renderReviews(){
+  renderGoogleReviews();
   const R=CONFIG.reviews||[];
-  const gr=$('#grate'); if(gr){ gr.hidden=!CONFIG.googleCount; gr.innerHTML=CONFIG.googleCount?gBadge():''; }
-  $('#revlist').innerHTML=R.length?`<div class="revs">${R.map(r=>`<figure class="rev"><div class="stars" aria-label="${+r.stars}/5">${'★'.repeat(+r.stars)}${'☆'.repeat(5-r.stars)}</div><blockquote>${esc(r.text)}</blockquote>${r.photo?`<img class="rev-photo" src="${CONFIG.imgDir}${esc(r.photo)}" alt="" loading="lazy">`:''}<figcaption>${esc(r.name)}${r.from?' · '+esc(r.from):''}</figcaption></figure>`).join('')}</div>`
-    :CONFIG.googleCount?`<div class="rev-empty g-box"><div class="g-score"><b>${gScore()}</b><span class="stars big" aria-hidden="true">★★★★★</span></div><h3>${esc(t('grev.count',{n:CONFIG.googleCount}))}</h3><p>${esc(t('grev.p'))}</p><div class="g-btns"><a class="btn btn-primary" href="${esc(CONFIG.googleMapsUrl)}" target="_blank" rel="noopener">${esc(t('grev.see'))}</a>${CONFIG.googleReviewsUrl?`<a class="btn btn-ghost" href="${esc(CONFIG.googleReviewsUrl)}" target="_blank" rel="noopener">${esc(t('rev.google'))}</a>`:''}</div></div>`
-    :`<div class="rev-empty"><div class="stars big" aria-hidden="true">★★★★★</div><h3>${esc(t('rev.emptyT'))}</h3><p>${esc(t('rev.emptyP'))}</p>${CONFIG.googleReviewsUrl?`<a class="btn btn-ghost" href="${esc(CONFIG.googleReviewsUrl)}" target="_blank" rel="noopener">${esc(t('rev.google'))}</a>`:''}</div>`;
+  $('#revlist').hidden=!R.length;
+  $('#revlist').innerHTML=R.map(r=>`<figure class="rev">${reviewStars(r.stars)}<blockquote>${esc(r.text)}</blockquote>${r.photo?`<img class="rev-photo" src="${CONFIG.imgDir}${esc(r.photo)}" alt="" loading="lazy">`:''}<figcaption>${esc(r.name)}${r.from?' · '+esc(r.from):''}</figcaption></figure>`).join('');
   $('#revform').innerHTML=`<h3>${esc(t('rev.formT'))}</h3><div class="fgrid">
     ${fld('c3','r-name',t('f.name'),'<input id="r-name" type="text" autocomplete="name">')}
     ${fld('c3','r-from',t('rev.from'),`<input id="r-from" type="text" placeholder="${esc(t('rev.fromPh'))}">`)}
@@ -1894,7 +1948,7 @@ function track(type,data){
    (jamais ce qui est écrit dedans). Une ligne par visite dans la page « Parcours » du tableau. */
 const JR={id:Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4), vis:0, since:document.visibilityState==='visible'?Date.now():0, seen:[], maxStep:0, sent:'', wa:false, waBtns:[]};
 function markWa(btn){ JR.wa=true; if(btn&&!JR.waBtns.includes(btn)) JR.waBtns.push(btn); }
-const SEC_NAMES={hero:'Accueil',maroc:'Maroc',flotte:'Voitures',services:'Services',comment:'Comment ça marche',carte:'Aéroports',excursions:'Excursions',tarifs:'Tarifs',avis:'Avis',faq:'FAQ',recherches:'Recherches',contact:'Contact'};
+const SEC_NAMES={hero:'Accueil',maroc:'Maroc',flotte:'Voitures',services:'Services',comment:'Comment ça marche',carte:'Aéroports',tarifs:'Tarifs',avis:'Avis',faq:'FAQ',recherches:'Recherches',contact:'Contact'};
 if(TRK.on&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const n=SEC_NAMES[e.target.id]; if(n&&!JR.seen.includes(n)) JR.seen.push(n); io.unobserve(e.target); }),{rootMargin:'-40% 0px -40% 0px'});
   Object.keys(SEC_NAMES).forEach(id=>{ const el=document.getElementById(id); if(el) io.observe(el); });
@@ -1984,6 +2038,7 @@ function renderStep(){
   const b=$('#bkbody');
   if(STEP===1){
     b.innerHTML=`<div class="seg" role="group">${['transfer','hourly','trip'].map(ty=>`<button type="button" data-type="${ty}" aria-pressed="${S.type===ty}">${esc(t('type.long.'+ty))}</button>`).join('')}</div>
+      ${northAmericanLocale ? '<p class="bk-need">'+(LANG==='fr'?'Utilisez la date et l’heure locales au Maroc. Pour un vol de nuit, vérifiez la date d’arrivée.':'Use the local date and time in Morocco. For overnight flights, check the arrival date.')+'</p>' : ''}
       <div class="fgrid">${routeFields('b')}${whenFields('b',true)}
       ${S.type==='transfer'?`<div class="c6"><label class="check"><input type="checkbox" id="b-rt" data-k="roundtrip"${S.roundtrip?' checked':''}> ${esc(t('f.return'))}</label></div>`+(S.roundtrip?fld('c3','b-retDate',t('f.retDate'),inp('b-retDate','retDate','date',S.retDate,` min="${todayStr()}"`))+fld('c3','b-retTime',t('f.retTime'),inp('b-retTime','retTime','time',S.retTime,' step="300"')):''):''}
       <p class="routeinfo c6" id="b-routeinfo">${esc(routeInfo())}</p></div>`;
@@ -1999,7 +2054,7 @@ function renderStep(){
     const extra=!!(S.email||S.flight||S.hotel||S.hotelTo||S.notes||S.signTouched||S.child!=='none'||S.wheel!=='none');
     b.innerHTML=`${CONFIG.googleCount?`<p class="bk-trust">${gBadge()}</p>`:''}<p class="bk-need">${esc(t('bk.need'))}</p><div class="fgrid">
       ${fld('c3','b-name',t('f.name'),inp('b-name','name','text',S.name,` autocomplete="name" placeholder="${esc(t('ph.name'))}"`))}
-      ${fld('c3','b-phone',t('f.phone'),inp('b-phone','phone','tel',S.phone,` autocomplete="tel" inputmode="tel" placeholder="${esc(t('ph.phone'))}"`))}
+      ${fld('c3','b-phone',t('f.phone'),inp('b-phone','phone','tel',S.phone,` autocomplete="tel" inputmode="tel" placeholder="${northAmericanLocale?'+1 514 555 0123':esc(t('ph.phone'))}"`))}
       <details class="more c6" id="b-more"${extra?' open':''}><summary>${esc(t('bk.more'))}</summary><div class="fgrid">
       ${fld(showFlight?'c3':'c6','b-email',t('f.email'),inp('b-email','email','email',S.email,' autocomplete="email" inputmode="email"'))}
       ${showFlight?fld('c3','b-flight',flightLbl,inp('b-flight','flight','text',S.flight,` placeholder="${esc(t('ph.flight'))}" autocapitalize="characters"`)):''}
@@ -2142,7 +2197,7 @@ document.addEventListener('keydown',e=>{
 });
 
 document.addEventListener('click',e=>{
-  const el=e.target.closest('[data-open-book],[data-svc],[data-pick],[data-calc-pick],[data-trip],[data-route],[data-apt],[data-board],[data-city],[data-copy],[data-lang]');
+  const el=e.target.closest('[data-open-book],[data-svc],[data-pick],[data-calc-pick],[data-route],[data-apt],[data-board],[data-city],[data-copy],[data-lang]');
   if(!el) return;
   if(el.matches('[data-calc-pick]')){ S.type='transfer'; S.vehicle=el.dataset.calcPick; const c=CLASS[S.vehicle]; if(S.pax>c.pax) S.pax=c.pax; if(S.bags>c.bags) S.bags=c.bags; return openBooking(3); }
   if(el.matches('[data-lang]')) return setLang(el.dataset.lang);
@@ -2156,7 +2211,6 @@ document.addEventListener('click',e=>{
     renderQuick(); renderCalc(); const b=$(`#cities [data-city="${CITY}"]`); if(b) b.focus(); return;
   }
   if(el.matches('[data-route]')){ const [f,to]=el.dataset.route.split('|'); Object.assign(S,{type:'transfer',from:f,to,roundtrip:false}); return openBooking(2); }
-  if(el.matches('[data-trip]')){ Object.assign(S,{type:'trip',trip:el.dataset.trip}); return openBooking(1); }
   if(el.matches('[data-pick]')){ S.vehicle=el.dataset.pick; const c=CLASS[S.vehicle]; if(S.pax>c.pax) S.pax=c.pax; if(S.bags>c.bags) S.bags=c.bags; return openBooking(1); }
   if(el.matches('[data-svc]')){
     const a=el.dataset.svc;
@@ -2182,10 +2236,10 @@ function applyStatic(){
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
   $$('[data-href-en]').forEach(a=>{ if(!a.dataset.hrefFr) a.dataset.hrefFr=a.getAttribute('href'); a.setAttribute('href',LANG==='en'?a.dataset.hrefEn:a.dataset.hrefFr); });
 }
-function renderAll(){ applyStatic(); renderCities(); renderMorocco(); renderWaCard(); renderAgency(); renderPay(); renderQuick(); renderBoard(); renderTrust(); renderServices(); renderFleet(); renderSteps(); renderMap(); renderTrips(); renderPrices(); renderCalc(); renderReviews(); renderClientPhotos(); renderFAQ(); renderContact(); if(!$('#bkov').hidden) renderStep(); }
+function renderAll(){ applyStatic(); renderCities(); renderMorocco(); renderWaCard(); renderAgency(); renderPay(); renderQuick(); renderBoard(); renderTrust(); renderServices(); renderFleet(); renderSteps(); renderMap(); renderPrices(); renderCalc(); renderReviews(); renderClientPhotos(); renderFAQ(); renderContact(); if(!$('#bkov').hidden) renderStep(); }
 function setLang(l){ LANG=l; try{localStorage.setItem('siyaha-lang',l);}catch(e){} renderAll(); }
 
-renderAll(); flapIntro(); setInterval(tick,15000);
+renderAll(); loadGoogleReviews(); flapIntro(); setInterval(tick,15000);
 if(TRK.newVisit) track('visit');
 /* Bouton fixe « Réserver mon transfert » (téléphone) : visible quand le formulaire du haut est hors écran ; il y ramène */
 (function(){
